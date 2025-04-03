@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project: Surf Park Market Analysis Dashboard | Sam Kammerman</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Use the same Tailwind config as index.html
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#1e3a8a',    // Deep Navy
+            secondary: '#3b82f6',  // Bright Blue
+            accent: '#60a5fa',     // Light Blue
+            light: '#f8f9fa',      // Very Light Gray
+            dark: '#1e40af',       // Dark Navy
+            textPrimary: '#212529', // Dark text
+            textLight: '#ffffff',    // Light text
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Fonts & Libraries -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="../styles.css"> 
+</head>
+<body class="">
+
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed w-full shadow z-10 transition-all duration-300 ease-in-out">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <a href="../index.html" class="text-2xl font-bold hover:opacity-80 transition-opacity">Sam Kammerman</a>
+      <div class="flex items-center space-x-4">
+         <a href="../index.html#projects" class="text-base font-medium transition-colors">&larr; Back to Projects</a>
+         <button id="theme-toggle" type="button" class="hover:text-accent focus:outline-none focus:ring-4 focus:ring-gray-700 rounded-lg text-sm p-2.5">
+            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 5.05A1 1 0 003.636 6.464l.707.707a1 1 0 001.414-1.414l-.707-.707zM4 11a1 1 0 100-2H3a1 1 0 000 2h1zm7.536 2.464l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 00-1.414-1.414zM13.636 6.464a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+         </button>
+      </div>
+    </div>
+  </nav>
+  
+
+  <!-- Project Details -->
+  <main class="container mx-auto pt-24 pb-20 px-6 lg:px-20" data-aos="fade-up">
+    <article class="max-w-4xl mx-auto shadow-xl rounded-lg overflow-hidden">
+      <!-- Project Header Image -->
+      <img src="../images/surf-dashboard.jpg" alt="Surf Dashboard" class="w-full h-64 md:h-80 object-cover">
+
+      <div class="p-8 md:p-12">
+        <h1 class="text-3xl md:text-4xl font-bold mb-6">Surf Park Market Analysis Dashboard</h1>
+      
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-4">Project Overview</h2>
+          <p class="leading-relaxed">
+            This project involved the development of an interactive dashboard designed to analyze the burgeoning surf park market. The goal was to provide stakeholders with key insights into market trends, competitor analysis, and potential investment opportunities using real-time data visualization.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-4">Background & Context</h2>
+          <p class="leading-relaxed">
+            The rise of wave pool technology has spurred significant interest in surf parks globally. However, market data was fragmented. This dashboard aimed to consolidate information on existing and planned parks, analyze demographic suitability for new locations, and track technological advancements in wave generation.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-4">Key Achievements & Features</h2>
+          <ul class="list-disc ml-5 space-y-2 leading-relaxed">
+            <li>Developed interactive maps showcasing global surf park locations and density.</li>
+            <li>Integrated demographic data APIs to assess market potential in target regions.</li>
+            <li>Created dynamic charts comparing wave technologies, investment costs, and operational metrics.</li>
+            <li>Implemented user filtering options based on region, technology type, and investment level.</li>
+          </ul>
+        </section>
+
+        <section class="mt-12 border-t pt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#" class="btn btn-primary">Visit Live Project (Link)</a>
+          <a href="../index.html#contact" class="btn btn-outline">Discuss this Project</a>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-sm mt-16">
+    <p>&copy; 2025 Sam Kammerman. All rights reserved.</p>
+    <p class="mt-2">Designed with care.</p>
+  </footer>
+
+  <!-- Library Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Custom Script (Includes AOS Init) -->
+  <script src="../script.js" defer></script>
+</body>
+</html>
