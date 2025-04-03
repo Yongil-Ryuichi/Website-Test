@@ -3,31 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Samuel Yong-il Ryuichi Kammerman | Portfolio</title>
+  <title>Sam Kammerman | Home</title>
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Use the same Tailwind config
     tailwind.config = {
-      // darkMode: 'class', // Removed - Using CSS variables for themes
       theme: {
         extend: {
           colors: {
-            // Base theme colors (Blue - can be overridden by CSS vars)
-            primary: '#1e3a8a',
-            secondary: '#3b82f6',
-            accent: '#60a5fa',
+            primary: '#1e3a8a',    
+            secondary: '#3b82f6',  
+            accent: '#60a5fa',     
             light: '#f8f9fa',      
             dark: '#1e40af',       
-            textPrimary: '#212529',
-            textLight: '#ffffff',
-            
-            // Keep base definitions for potential fallback or direct use if needed
+            textPrimary: '#212529', 
+            textLight: '#ffffff',    
           }
         }
       }
     }
   </script>
+  
   <!-- Fonts & Libraries -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
@@ -46,15 +44,15 @@
       src="https://lottie.host/11e1b07c-b18f-4b82-922e-270261686ab9/K3rr3wvMvr.lottie"
       background="transparent"
       speed="1"
-      style="width: 300px; height: 300px" /* Slightly smaller */
+      style="width: 300px; height: 300px" 
       direction="1"
       playMode="normal"
       autoplay>
     </dotlottie-player>
-    <p class="mt-4 font-semibold text-lg">Building your portfolio...</p>
+    <p class="mt-4 font-semibold text-lg">Loading Sam's Dashboard...</p>
   </div>
 
-  <!-- Color overlay reveal (Keep for smooth initial transition) -->
+  <!-- Color overlay reveal -->
   <div id="reveal-overlay" class="fixed inset-0 z-50 transition-opacity duration-1000 opacity-100 pointer-events-none"></div>
 
   <!-- Navigation -->
@@ -63,10 +61,9 @@
       <a href="#" class="text-2xl font-bold hover:opacity-80 transition-opacity">Sam Kammerman</a>
       <div class="flex items-center space-x-6">
         <ul id="nav-links" class="hidden md:flex space-x-6 lg:space-x-8">
-          <li><a href="#about" class="text-base font-medium transition-colors">About</a></li>
-          <li><a href="#projects" class="text-base font-medium transition-colors">Projects</a></li>
-          <li><a href="#resume" class="text-base font-medium transition-colors">Resume</a></li>
-          <li><a href="#contact" class="text-base font-medium transition-colors">Contact</a></li>
+          <li><a href="#new-hero" class="text-base font-medium transition-colors">Home</a></li>
+          <li><a href="#dashboard" class="text-base font-medium transition-colors">Dashboard</a></li>
+          <li><a href="resume.html" class="text-base font-medium transition-colors">Resume/Portfolio</a></li>
         </ul>
         <!-- Theme Toggle -->
         <button id="theme-toggle" type="button" class="hover:text-accent focus:outline-none focus:ring-4 focus:ring-gray-700 rounded-lg text-sm p-2.5 ml-4">
@@ -82,107 +79,74 @@
     </div>
     <div class="md:hidden px-6">
       <ul class="overflow-hidden max-h-0 opacity-0 menu-transition backdrop-blur-sm" id="mobile-nav-links">
-        <li><a href="#about" class="block px-4 py-3 transition-colors">About</a></li>
-        <li><a href="#projects" class="block px-4 py-3 transition-colors">Projects</a></li>
-        <li><a href="#resume" class="block px-4 py-3 transition-colors">Resume</a></li>
-        <li><a href="#contact" class="block px-4 py-3 transition-colors">Contact</a></li>
+        <li><a href="#new-hero" class="block px-4 py-3 transition-colors">Home</a></li>
+        <li><a href="#dashboard" class="block px-4 py-3 transition-colors">Dashboard</a></li>
+        <li><a href="resume.html" class="block px-4 py-3 transition-colors">Resume/Portfolio</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Hero Section -->
-  <section id="hero" class="min-h-screen flex items-center justify-center pt-20 pb-20 relative overflow-hidden">
-    <div class="absolute inset-0 bg-black opacity-20"></div> <!-- Subtle overlay -->
-    <div class="container mx-auto text-center px-6 z-10" data-aos="fade-up" data-aos-delay="100">
-      <img src="your-photo.jpg" alt="Sam Kammerman" class="mx-auto rounded-full w-40 h-40 md:w-48 md:h-48 mb-8 object-cover shadow-xl border-4">
-      <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight" data-aos="fade-up" data-aos-delay="200">Hello, I'm Sam Kammerman</h1>
-      <p class="text-lg md:text-2xl mb-10" data-aos="fade-up" data-aos-delay="300">Project Coordinator | Real Estate Developer | Tech Enthusiast</p>
-      <a href="#about" class="btn btn-primary" data-aos="fade-up" data-aos-delay="400">Learn More About Me</a>
-    </div>
-     <!-- Optional: Add subtle background shapes/patterns -->
-     <div class="absolute bottom-0 left-0 w-full h-20"></div>
+  <!-- New Hero Section Placeholder -->
+  <section id="new-hero" class="min-h-screen flex items-center justify-center pt-20 pb-20 relative overflow-hidden bg-gradient-to-br from-primary to-dark">
+     <div class="absolute inset-0 bg-black opacity-25"></div>
+     <div class="container mx-auto text-center px-6 z-10" data-aos="fade-up">
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 text-light leading-tight">Welcome to My Space</h1>
+        <p class="text-xl md:text-3xl mb-10 text-accent">Connecting Ideas & Building the Future</p>
+        <a href="#dashboard" class="btn btn-primary text-lg">Explore My Dashboard</a>
+     </div>
+      <!-- Maybe add some dynamic background elements later -->
   </section>
 
-  <!-- About Section -->
-  <section id="about" class="py-24" data-aos="fade-up">
+  <!-- Interactive Dashboard Section -->
+  <section id="dashboard" class="py-24" data-aos="fade-up">
     <div class="container mx-auto px-6 lg:px-20">
-      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
-      <div class="max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center">
-        <p class="mb-6">
-          Driven and detail-oriented professional with a background in real estate development and project coordination, now pivoting towards the dynamic world of technology. Passionate about leveraging analytical skills and project management experience to contribute to innovative tech solutions.
-        </p>
-        <p>
-          Eager to apply my expertise in managing complex projects, fostering collaboration, and ensuring successful outcomes in a challenging and rewarding tech environment. Let's connect!
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Projects Section -->
-  <section id="projects" class="py-24" data-aos="fade-up">
-    <div class="container mx-auto px-6 lg:px-20">
-      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">My Projects</h2>
+      <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center">Life Dashboard</h2>
+      
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-        <!-- Project Card 1 -->
-        <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
-          <img src="project-image.jpg" alt="Project Image" class="object-cover h-52 w-full">
-          <div class="p-6">
-            <h3 class="text-xl font-semibold mb-3">Project Title 1</h3>
-            <p class="mb-5">Brief description of your project. Highlight key features and technologies used.</p>
-            <a href="projects/project-1.html" class="btn btn-outline text-sm">View Project</a>
-          </div>
+        
+        <!-- What I'm Listening To -->
+        <div class="dashboard-card bg-bg-card rounded-xl shadow-lg p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-xl font-semibold mb-4 text-primary">Currently Listening To</h3>
+          <div class="w-full h-48 bg-gray-200 rounded flex items-center justify-center text-gray-500 mb-4">[Spotify Embed Placeholder]</div>
+          <p class="text-text-muted text-sm">Powered by Spotify</p>
         </div>
-        <!-- Add more project cards as needed -->
-         <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
-          <img src="project-image-2.jpg" alt="Project Image 2" class="object-cover h-52 w-full">
-          <div class="p-6">
-            <h3 class="text-xl font-semibold mb-3">Project Title 2</h3>
-            <p class="mb-5">Another interesting project description goes here. Mention the challenges and solutions.</p>
-            <a href="projects/project-2.html" class="btn btn-outline text-sm">View Project</a>
-          </div>
-        </div>
-         <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
-          <img src="project-image-3.jpg" alt="Project Image 3" class="object-cover h-52 w-full">
-          <div class="p-6">
-            <h3 class="text-xl font-semibold mb-3">Project Title 3</h3>
-            <p class="mb-5">This project showcases different skills. Talk about the impact or results.</p>
-            <a href="projects/project-3.html" class="btn btn-outline text-sm">View Project</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Resume Section -->
-  <section id="resume" class="py-24" data-aos="fade-up">
-    <div class="container mx-auto px-6 text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">My Resume</h2>
-      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Interested in learning more about my professional background? Download my detailed resume.</p>
-      <a href="your-resume.pdf" target="_blank" class="btn btn-resume">
-         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20">
-           <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
-         </svg>
-         Download Resume (PDF)
-      </a>
-    </div>
-  </section>
+        <!-- What I'm Reading -->
+        <div class="dashboard-card bg-bg-card rounded-xl shadow-lg p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-xl font-semibold mb-4 text-primary">Currently Reading</h3>
+          <img src="placeholder-book-cover.jpg" alt="Book Cover" class="w-32 h-48 object-cover rounded shadow-md mb-4">
+          <p class="font-medium text-text-primary">[Book Title]</p>
+          <p class="text-text-muted text-sm">by [Author]</p>
+        </div>
 
-  <!-- Contact Section -->
-  <section id="contact" class="py-24" data-aos="fade-up">
-    <div class="container mx-auto px-6 text-center">
-      <h2 class="text-3xl md:text-4xl font-bold mb-6">Get in Touch</h2>
-      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">I'm open to opportunities, collaborations, or just a chat. Feel free to reach out!</p>
-      <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
-        <a href="mailto:youremail@example.com" class="btn btn-primary">Email Me</a>
-        <a href="https://www.linkedin.com/" target="_blank" class="btn btn-outline">Connect on LinkedIn</a>
+        <!-- Latest Golf Score -->
+        <div class="dashboard-card bg-bg-card rounded-xl shadow-lg p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+          <h3 class="text-xl font-semibold mb-4 text-primary">Latest Golf Round</h3>
+          <div class="text-6xl font-bold text-secondary mb-2">[Score]</div>
+          <p class="font-medium text-text-primary">[Course Name]</p>
+          <p class="text-text-muted text-sm">[Date]</p>
+          <a href="#" class="btn btn-outline text-sm mt-4">View Scorecard</a>
+        </div>
+
+        <!-- Latest Blog Post -->
+        <div class="dashboard-card bg-bg-card rounded-xl shadow-lg p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="400">
+          <h3 class="text-xl font-semibold mb-4 text-primary">Latest Blog Post</h3>
+           <div class="w-full h-32 bg-gray-200 rounded flex items-center justify-center text-gray-500 mb-4">[Featured Image Placeholder]</div>
+          <p class="font-medium text-text-primary">[Post Title]</p>
+          <p class="text-text-muted text-sm mb-3">[Date Published]</p>
+          <a href="#" class="btn btn-outline text-sm">Read More</a>
+        </div>
+
+        <!-- Add more dashboard cards as needed -->
+
       </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="py-8 text-center text-sm">
+  <footer class="py-8 text-center text-sm mt-16">
     <p>&copy; 2025 Sam Kammerman. All rights reserved.</p>
-    <p class="mt-2">Designed with care.</p>
+    <p class="mt-2">Built with Tailwind CSS & <span class="text-accent">❤</span></p>
   </footer>
 
   <!-- Library Scripts -->
@@ -192,4 +156,3 @@
   <script src="script.js" defer></script>
 </body>
 </html>
-

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samuel Yong-il Ryuichi Kammerman | Portfolio</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      // darkMode: 'class', // Removed - Using CSS variables for themes
+      theme: {
+        extend: {
+          colors: {
+            // Base theme colors (Blue - can be overridden by CSS vars)
+            primary: '#1e3a8a',
+            secondary: '#3b82f6',
+            accent: '#60a5fa',
+            light: '#f8f9fa',      
+            dark: '#1e40af',       
+            textPrimary: '#212529',
+            textLight: '#ffffff',
+            
+            // Keep base definitions for potential fallback or direct use if needed
+          }
+        }
+      }
+    }
+  </script>
+  <!-- Fonts & Libraries -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+  <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script>
+  
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+<body class="">
+
+  <!-- Preloader -->
+  <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-7000">
+    <dotlottie-player
+      id="loader-animation"
+      src="https://lottie.host/11e1b07c-b18f-4b82-922e-270261686ab9/K3rr3wvMvr.lottie"
+      background="transparent"
+      speed="1"
+      style="width: 300px; height: 300px" /* Slightly smaller */
+      direction="1"
+      playMode="normal"
+      autoplay>
+    </dotlottie-player>
+    <p class="mt-4 font-semibold text-lg">Building your portfolio...</p>
+  </div>
+
+  <!-- Color overlay reveal (Keep for smooth initial transition) -->
+  <div id="reveal-overlay" class="fixed inset-0 z-50 transition-opacity duration-1000 opacity-100 pointer-events-none"></div>
+
+  <!-- Navigation -->
+  <nav id="main-nav" class="fixed w-full shadow z-10 transition-all duration-300 ease-in-out">
+    <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold hover:opacity-80 transition-opacity">Sam Kammerman</a>
+      <div class="flex items-center space-x-6">
+        <ul id="nav-links" class="hidden md:flex space-x-6 lg:space-x-8">
+          <li><a href="#about" class="text-base font-medium transition-colors">About</a></li>
+          <li><a href="#projects" class="text-base font-medium transition-colors">Projects</a></li>
+          <li><a href="#resume" class="text-base font-medium transition-colors">Resume</a></li>
+          <li><a href="#contact" class="text-base font-medium transition-colors">Contact</a></li>
+        </ul>
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" class="hover:text-accent focus:outline-none focus:ring-4 focus:ring-gray-700 rounded-lg text-sm p-2.5 ml-4">
+           <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+           <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 5.05A1 1 0 003.636 6.464l.707.707a1 1 0 001.414-1.414l-.707-.707zM4 11a1 1 0 100-2H3a1 1 0 000 2h1zm7.536 2.464l-.707.707a1 1 0 001.414 1.414l.707-.707a1 1 0 00-1.414-1.414zM13.636 6.464a1 1 0 010 1.414l-.707.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+        </button>
+        <button id="menu-toggle" class="md:hidden focus:outline-none">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-7 h-7 transition-transform duration-300">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="md:hidden px-6">
+      <ul class="overflow-hidden max-h-0 opacity-0 menu-transition backdrop-blur-sm" id="mobile-nav-links">
+        <li><a href="#about" class="block px-4 py-3 transition-colors">About</a></li>
+        <li><a href="#projects" class="block px-4 py-3 transition-colors">Projects</a></li>
+        <li><a href="#resume" class="block px-4 py-3 transition-colors">Resume</a></li>
+        <li><a href="#contact" class="block px-4 py-3 transition-colors">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center justify-center pt-20 pb-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-20"></div> <!-- Subtle overlay -->
+    <div class="container mx-auto text-center px-6 z-10" data-aos="fade-up" data-aos-delay="100">
+      <img src="your-photo.jpg" alt="Sam Kammerman" class="mx-auto rounded-full w-40 h-40 md:w-48 md:h-48 mb-8 object-cover shadow-xl border-4">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight" data-aos="fade-up" data-aos-delay="200">Hello, I'm Sam Kammerman</h1>
+      <p class="text-lg md:text-2xl mb-10" data-aos="fade-up" data-aos-delay="300">Project Coordinator | Real Estate Developer | Tech Enthusiast</p>
+      <a href="#about" class="btn btn-primary" data-aos="fade-up" data-aos-delay="400">Learn More About Me</a>
+    </div>
+     <!-- Optional: Add subtle background shapes/patterns -->
+     <div class="absolute bottom-0 left-0 w-full h-20"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24" data-aos="fade-up">
+    <div class="container mx-auto px-6 lg:px-20">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">About Me</h2>
+      <div class="max-w-3xl mx-auto text-lg md:text-xl leading-relaxed text-center">
+        <p class="mb-6">
+          Driven and detail-oriented professional with a background in real estate development and project coordination, now pivoting towards the dynamic world of technology. Passionate about leveraging analytical skills and project management experience to contribute to innovative tech solutions.
+        </p>
+        <p>
+          Eager to apply my expertise in managing complex projects, fostering collaboration, and ensuring successful outcomes in a challenging and rewarding tech environment. Let's connect!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24" data-aos="fade-up">
+    <div class="container mx-auto px-6 lg:px-20">
+      <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">My Projects</h2>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+        <!-- Project Card 1 -->
+        <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
+          <img src="project-image.jpg" alt="Project Image" class="object-cover h-52 w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-3">Project Title 1</h3>
+            <p class="mb-5">Brief description of your project. Highlight key features and technologies used.</p>
+            <a href="projects/project-1.html" class="btn btn-outline text-sm">View Project</a>
+          </div>
+        </div>
+        <!-- Add more project cards as needed -->
+         <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
+          <img src="project-image-2.jpg" alt="Project Image 2" class="object-cover h-52 w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-3">Project Title 2</h3>
+            <p class="mb-5">Another interesting project description goes here. Mention the challenges and solutions.</p>
+            <a href="projects/project-2.html" class="btn btn-outline text-sm">View Project</a>
+          </div>
+        </div>
+         <div class="project-card rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 ease-in-out">
+          <img src="project-image-3.jpg" alt="Project Image 3" class="object-cover h-52 w-full">
+          <div class="p-6">
+            <h3 class="text-xl font-semibold mb-3">Project Title 3</h3>
+            <p class="mb-5">This project showcases different skills. Talk about the impact or results.</p>
+            <a href="projects/project-3.html" class="btn btn-outline text-sm">View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section id="resume" class="py-24" data-aos="fade-up">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">My Resume</h2>
+      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Interested in learning more about my professional background? Download my detailed resume.</p>
+      <a href="your-resume.pdf" target="_blank" class="btn btn-resume">
+         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 inline-block mr-2" viewBox="0 0 20 20">
+           <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" />
+         </svg>
+         Download Resume (PDF)
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24" data-aos="fade-up">
+    <div class="container mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-6">Get in Touch</h2>
+      <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">I'm open to opportunities, collaborations, or just a chat. Feel free to reach out!</p>
+      <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-6">
+        <a href="mailto:youremail@example.com" class="btn btn-primary">Email Me</a>
+        <a href="https://www.linkedin.com/" target="_blank" class="btn btn-outline">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-sm">
+    <p>&copy; 2025 Sam Kammerman. All rights reserved.</p>
+    <p class="mt-2">Designed with care.</p>
+  </footer>
+
+  <!-- Library Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+  <!-- Custom Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>
+
