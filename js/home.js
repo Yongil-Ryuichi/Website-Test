@@ -65,6 +65,31 @@
     const keep = activeSlug;
     activeSlug = null;
     show(keep || SK.projects[0].slug, true);
+    watchScroll();
+  }
+
+  /* No hover on phones: whichever project crosses the middle of the
+     screen becomes active, and its little plan draws itself once. */
+  const narrow = matchMedia('(max-width: 60rem)');
+  let scrollIO = null;
+  function watchScroll() {
+    if (scrollIO) scrollIO.disconnect();
+    if (!('IntersectionObserver' in window)) return;
+    scrollIO = new IntersectionObserver((entries) => {
+      if (!narrow.matches) return;
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const a = en.target;
+        show(a.dataset.slug, true);
+        const svg = a.querySelector('.work-thumb svg');
+        if (svg && !a.dataset.drawn && !SK.reduceMotion) {
+          a.dataset.drawn = '1';
+          SK.stagger(svg);
+          svg.classList.add('is-drawing');
+        }
+      });
+    }, { rootMargin: '-42% 0px -42% 0px' });
+    list.querySelectorAll('.work-item').forEach((a) => scrollIO.observe(a));
   }
 
   function show(slug, quiet) {
@@ -138,8 +163,10 @@
     title.textContent = '';
     title.setAttribute('aria-label', text);
     chars = [];
-    text.split(/(\s+)/).forEach((part) => {
+    text.split(/(\s+)/).flatMap((part) => part.split(/(?<=[、。])/)).forEach((part) => {
       if (/^\s+$/.test(part)) { title.appendChild(document.createTextNode(' ')); return; }
+      /* Japanese has no spaces: break after its commas instead. */
+      if (title.lastChild && title.lastChild.nodeType === 1) title.appendChild(document.createElement('wbr'));
       const word = document.createElement('span');
       word.className = 'word';
       word.setAttribute('aria-hidden', 'true');
@@ -164,17 +191,42 @@
     });
   }
 
+  let px = -9999, py = -9999, raf = 0, radius = 260;
+  const paint = () => {
+    raf = 0;
+    chars.forEach((c, i) => {
+      if (!centers[i]) return;
+      const dx = centers[i][0] - px, dy = centers[i][1] - py;
+      const p = Math.max(0, 1 - Math.hypot(dx, dy) / radius);
+      c.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(3));
+    });
+  };
+
+  if (title && !SK.reduceMotion && !SK.finePointer) {
+    /* No cursor on touch screens: as the headline scrolls up the screen,
+       a point of light travels through it, top-left to bottom-right. */
+    const sweep = () => {
+      raf = 0;
+      if (!centers.length) return;
+      const r = title.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const prog = Math.min(1, Math.max(0, (innerHeight * 0.85 - r.top) / (innerHeight * 0.6)));
+      const xs = centers.map((c) => c[0]), ys = centers.map((c) => c[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const t = prog * 1.5 - 0.25;
+      radius = Math.max(110, (x1 - x0) * 0.42);
+      px = x0 + (x1 - x0) * t;
+      py = y0 + (y1 - y0) * t;
+      paint();
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(sweep); };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => { measure(); onScroll(); });
+    SK.onLang(() => requestAnimationFrame(onScroll));
+  }
+
   if (title && !SK.reduceMotion && SK.finePointer) {
     const host = $('.contact');
-    let px = -9999, py = -9999, raf = 0;
-    const paint = () => {
-      raf = 0;
-      chars.forEach((c, i) => {
-        const dx = centers[i][0] - px, dy = centers[i][1] - py;
-        const p = Math.max(0, 1 - Math.hypot(dx, dy) / 260);
-        c.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(3));
-      });
-    };
     host.addEventListener('pointerenter', measure);
     host.addEventListener('pointermove', (e) => {
       px = e.pageX; py = e.pageY;

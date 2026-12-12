@@ -102,6 +102,14 @@
       if (e.key === 'ArrowRight') step(1);
     });
     lb.addEventListener('close', () => { stage.innerHTML = ''; });
+    /* Swipe left or right to move through the photos on a phone. */
+    let sx = 0, sy = 0, swiped = false;
+    stage.addEventListener('pointerdown', (e) => { sx = e.clientX; sy = e.clientY; swiped = false; });
+    stage.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (items.length > 1 && Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { swiped = true; step(dx < 0 ? 1 : -1); }
+    });
+    stage.addEventListener('click', (e) => { if (swiped) { e.stopPropagation(); swiped = false; } }, true);
   }
   function paint() {
     stage.innerHTML = '';

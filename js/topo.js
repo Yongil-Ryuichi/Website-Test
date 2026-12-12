@@ -157,13 +157,20 @@ void main(){
       return [(clientX - r.left - r.width / 2) / r.height, (r.height / 2 - (clientY - r.top)) / r.height];
     }
 
+    /* Touch screens have no cursor, so the hill wanders on its own and
+       follows a finger while one is down. */
+    const wander = !reduce && !matchMedia('(pointer: fine)').matches;
+    let wanderAt = wander ? 0 : Infinity;
     function onMove(e) {
+      if (e.pointerType !== 'mouse') wanderAt = Infinity;
       const [x, y] = toUV(e.clientX, e.clientY);
       state.tx = x; state.ty = y; state.amtT = mode === 'quiet' ? 0.7 : 1;
       state.dirty = true; kick();
       if (readout && e.pointerType === 'mouse') updateReadout(e, x, y);
     }
-    function onLeave() { state.amtT = 0; state.dirty = true; kick(); if (readout) readout.classList.remove('is-on'); }
+    function onLeave(e) {
+      if (wander && e && e.pointerType !== 'mouse') { wanderAt = performance.now() + 1400; return; }
+      state.amtT = 0; state.dirty = true; kick(); if (readout) readout.classList.remove('is-on'); }
 
     function updateReadout(e, x, y) {
       const h = height(x, y, time, seed) + state.amt * 0.38;
@@ -189,6 +196,12 @@ void main(){
       const ip = reduce ? 1 : Math.min(1, (now - state.introStart) / 2600);
       const intro = 1 - Math.pow(1 - ip, 3);
 
+      if (now >= wanderAt) {
+        const t = now / 1000, a = state.w / state.h;
+        state.tx = a * 0.34 * Math.sin(t * 0.21) + a * 0.08 * Math.sin(t * 0.57);
+        state.ty = 0.26 * Math.sin(t * 0.17 + 1.3) - 0.04;
+        state.amtT = mode === 'quiet' ? 0.55 : 0.85;
+      }
       state.mx += (state.tx - state.mx) * 0.08;
       state.my += (state.ty - state.my) * 0.08;
       state.amt += (state.amtT - state.amt) * 0.05;
