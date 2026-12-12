@@ -15,7 +15,8 @@
   SK.reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   SK.finePointer = matchMedia('(pointer: fine)').matches;
   SK.isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  SK.lang = doc.lang === 'ja' ? 'ja' : 'en';
+  SK.langs = ['en', 'ja', 'ko'];
+  SK.lang = SK.langs.includes(doc.lang) ? doc.lang : 'en';
   SK.hasEmail = Boolean(cfg.email);
 
   /* ---------- i18n ---------- */
@@ -33,6 +34,7 @@
   SK.formatMonth = function (ym) {
     const [y, m] = ym.split('-').map(Number);
     if (SK.lang === 'ja') return `${y}年${m}月`;
+    if (SK.lang === 'ko') return `${y}년 ${m}월`;
     return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   };
 
@@ -50,7 +52,7 @@
   };
 
   SK.setLang = function (lang) {
-    if (lang !== 'en' && lang !== 'ja') return;
+    if (!SK.langs.includes(lang)) return;
     SK.lang = lang;
     doc.lang = lang;
     try { localStorage.setItem('sk-lang', lang); } catch (e) { /* private mode */ }
@@ -181,11 +183,18 @@
     if (cfg.linkedin) list.push({ group: 'palette.actions', key: 'pa.linkedin', kw: 'linkedin social profile', run: () => window.open(cfg.linkedin, '_blank', 'noopener') });
     if (SK.hasResume) list.push({ group: 'palette.actions', key: 'pa.resume', kw: 'resume cv pdf download 履歴書', run: () => { location.href = SK.root + 'assets/resume.pdf'; } });
     list.push(
-      { group: 'palette.actions', key: 'pa.lang', kw: 'language japanese english 日本語 英語 lang', run: () => SK.setLang(SK.lang === 'ja' ? 'en' : 'ja') },
+      ...LANG_ACTIONS.filter((l) => l.code !== SK.lang).map((l) => ({ group: 'palette.actions', label: () => l.label, kw: l.kw, run: () => SK.setLang(l.code) })),
       { group: 'palette.actions', key: 'pa.top', kw: 'top scroll up 上部', run: () => window.scrollTo({ top: 0, behavior: SK.reduceMotion ? 'auto' : 'smooth' }) }
     );
     return list;
   }
+
+  /* Each language offers itself in its own words, whatever the page is in. */
+  const LANG_ACTIONS = [
+    { code: 'en', label: 'Switch to English', kw: 'language english 英語 영어 lang' },
+    { code: 'ja', label: '日本語で表示', kw: 'language japanese 日本語 일본어 lang' },
+    { code: 'ko', label: '한국어로 보기', kw: 'language korean 韓国語 한국어 lang' }
+  ];
 
   function go(url) {
     if (url.startsWith('#')) {

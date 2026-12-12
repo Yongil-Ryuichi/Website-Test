@@ -37,9 +37,9 @@ const page = (p) => `<!DOCTYPE html>
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@300..800&display=swap">
   <link rel="stylesheet" href="../../css/style.css">
-  <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l)l=/^ja\\b/i.test(navigator.language||'')?'ja':'en';if(l==='ja'){d.lang='ja';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-loaded')},2500)})();</script>
+  <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l){l=(navigator.language||'').slice(0,2).toLowerCase();}if(l!=='ja'&&l!=='ko')l='en';if(l!=='en'){d.lang=l;d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-loaded')},2500)})();</script>
   <script defer src="../../js/config.js"></script>
   <script defer src="../../js/i18n.js"></script>
   <script defer src="../../js/data.js"></script>
@@ -67,6 +67,7 @@ const page = (p) => `<!DOCTYPE html>
       <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Language">
         <button type="button" data-lang="en" aria-pressed="true">EN</button>
         <button type="button" data-lang="ja" aria-pressed="false" lang="ja">日本語</button>
+        <button type="button" data-lang="ko" aria-pressed="false" lang="ko">한국어</button>
       </div>
       <button type="button" class="menu-btn" data-palette-open>
         <span class="menu-btn-label" data-i18n="nav.menu">Menu</span>

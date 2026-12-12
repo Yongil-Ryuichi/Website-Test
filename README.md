@@ -15,7 +15,7 @@ sections, the whole page dims for the quiet ones.
 - **Plan drawings** (`js/plans.js`). One SVG per project, drawn line by line.
 - **Case study pages** (`work/<slug>/`). One per project, with facts, role, a headline number, photos and a link to the next project.
 - **⌘K / Ctrl K command menu**. Jump anywhere, open projects, copy your email, switch language. Press `/` too. It doubles as the mobile menu.
-- **English / 日本語**. Every string is translated. The site remembers the choice, defaults to Japanese for Japanese browsers, and `?lang=ja` links straight to it.
+- **English / 日本語 / 한국어**. Every string is translated. The site remembers the choice, matches Japanese and Korean browsers automatically, and `?lang=ja` or `?lang=ko` links straight to a language.
 - **Now and Off the clock**. What you're focused on, your sports ranked, and a golf scorecard with your handicap.
 - **Gallery** (`gallery.html`). Lists `gallery/media/` automatically, with project filters and a keyboard-friendly lightbox.
 - **The small things**: variable-font letters that widen on load and swell toward the cursor in the contact section, Pacific and Eastern clocks, page transitions, a 404 page ("This lot is vacant."), a share image, and full keyboard and reduced-motion support.
@@ -24,7 +24,7 @@ sections, the whole page dims for the quiet ones.
 
 | To change | Edit |
 | --- | --- |
-| Projects, Now list, sports, golf | `js/data.js` (English and Japanese side by side) |
+| Projects, Now list, sports, golf | `js/data.js` (English, Japanese and Korean side by side) |
 | Any interface wording | `js/i18n.js` |
 | Email and LinkedIn | `js/config.js` |
 | Colors, type, layout | `css/style.css` (tokens at the top) |
@@ -81,7 +81,7 @@ gallery.html          Gallery
 work/<slug>/          Case study pages (generated shells)
 css/style.css         Everything visual
 js/config.js          Email + LinkedIn
-js/i18n.js            Interface strings (EN / JA)
+js/i18n.js            Interface strings (EN / JA / KO)
 js/data.js            Projects, Now, sports
 js/plans.js           Plan drawings
 js/app.js             Language, command menu, toasts, tone, clocks
