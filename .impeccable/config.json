@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T01:14:06.047Z",
+        "reason": "Headshot slot: img starts at opacity 0 and fades to 1 once it loads (.portrait.has-photo); if the file is missing it is removed and a monogram shows."
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-12T01:14:06.053Z",
+        "reason": "Static parse misses clamp()/vw sizes: h1 is ~9.6vw (~138px), loud h2s reach 6.5rem, body is 16-18px. The 14px h2s are deliberate quiet labels in the dimmed sections."
+      }
+    ]
+  }
+}

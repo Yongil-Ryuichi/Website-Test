@@ -309,7 +309,7 @@ html { scrollbar-color: var(--slate) transparent; scrollbar-width: thin; }
   display: grid;
   gap: 0.1rem;
   padding: 0.4rem 0.6rem;
-  border-left: 1px solid var(--brass);
+  border: 1px solid rgba(210, 174, 109, 0.45);
   background: rgba(6, 12, 18, 0.55);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -428,8 +428,7 @@ html[lang='ja'] .hero-lede { max-width: 26em; }
   pointer-events: none;
 }
 .is-loaded .hero-hint { opacity: 1; }
-.hero-hint-mark { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--brass); animation: ping 2.4s var(--ease) infinite; }
-@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(210, 174, 109, 0.5); } 70%, 100% { box-shadow: 0 0 0 10px rgba(210, 174, 109, 0); } }
+.hero-hint-mark { width: 1.5rem; height: 1px; background: var(--brass); }
 .topo-off .hero-hint { display: none; }
 
 @media (max-width: 52rem) {
@@ -867,7 +866,7 @@ html[lang='ja'] .contact-title .ch { transform: translateY(calc(var(--p) * -0.08
   font-size: var(--s-16);
 }
 .palette-item small { font-size: var(--s-12); color: var(--mist); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.palette-item[aria-selected='true'] { background: rgba(210, 174, 109, 0.14); color: var(--paper); box-shadow: inset 2px 0 0 var(--brass); }
+.palette-item[aria-selected='true'] { background: rgba(210, 174, 109, 0.16); color: var(--paper); }
 .palette-empty { padding: 1.25rem; color: var(--mist); font-size: var(--s-14); }
 .palette-hint { padding: 0.6rem 1.25rem; border-top: 1px solid var(--line); font-size: var(--s-12); color: var(--mist); }
 .palette-hint:empty { display: none; }
@@ -948,7 +947,7 @@ html[lang='ja'] .case-title { font-size: clamp(var(--s-36), 4vw, 3.75rem); line-
 .case-did li { padding: 0.9rem 0 0.9rem 1.5rem; border-bottom: 1px solid var(--line); color: var(--paper); position: relative; max-width: 34em; }
 .case-did li::before { content: ''; position: absolute; left: 0; top: 1.5em; width: 0.7rem; height: 1px; background: var(--brass); }
 .case-did li:first-child { border-top: 1px solid var(--line); }
-.case-stat { border-left: 1px solid var(--brass); padding-left: 1.25rem; }
+.case-stat { border-top: 1px solid var(--brass); padding-top: 1.25rem; }
 .case-stat-value {
   display: block;
   color: var(--paper);
