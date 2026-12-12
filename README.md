@@ -4,8 +4,8 @@ Personal site. No framework, no build step: plain HTML, CSS and JavaScript,
 served as-is by GitHub Pages.
 
 **The idea: a site plan at night.** The loud sections are live topographic
-maps (WebGL) whose contour lines rise to meet your cursor, with an elevation
-and lat/long readout. The projects are drawn as plan-view line drawings that
+maps (WebGL): a faint survey sheet that lights up in brass under your cursor.
+The projects are drawn as plan-view line drawings that
 sketch themselves in. The footer is a drawing title block. Between the loud
 sections, the whole page dims for the quiet ones.
 

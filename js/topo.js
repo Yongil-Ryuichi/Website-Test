@@ -1,8 +1,7 @@
 /* ============================================================
    Topographic contour field (WebGL2).
    Any <canvas data-topo="hero|quiet"> gets a live terrain whose
-   contour lines rise to meet the pointer. Optional readout:
-   data-readout="#id" shows elevation + lat/long under the cursor.
+   contour lines rise to meet the pointer.
    Pauses off-screen; renders on demand with reduced motion.
    ============================================================ */
 
@@ -112,30 +111,6 @@ void main(){
   o = vec4(col, 1.0);
 }`;
 
-  /* --- JS mirror of the height field, for the readout --- */
-  const fract = (x) => x - Math.floor(x);
-  function hash(x, y) {
-    x = fract(x * 123.34); y = fract(y * 456.21);
-    const d = x * (x + 45.32) + y * (y + 45.32);
-    return fract((x + d) * (y + d));
-  }
-  function noise(x, y) {
-    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
-    const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
-    const a = hash(ix, iy), b = hash(ix + 1, iy), c = hash(ix, iy + 1), d = hash(ix + 1, iy + 1);
-    return (a + (b - a) * ux) * (1 - uy) + (c + (d - c) * ux) * uy;
-  }
-  function fbm(x, y) {
-    let v = 0, a = 0.5;
-    for (let i = 0; i < 5; i++) { v += a * noise(x, y); const nx = 1.6 * x - 1.2 * y, ny = 1.2 * x + 1.6 * y; x = nx; y = ny; a *= 0.5; }
-    return v;
-  }
-  function height(ux, uy, time, seed) {
-    const t = time * 0.025;
-    const px = ux * 1.5 + seed, py = uy * 1.5 + seed;
-    return fbm(px + t, py - 0.6 * t) + 0.4 * fbm(px * 0.45 - 0.35 * t + 3.1, py * 0.45 - 0.1 * t + 3.1);
-  }
-
   function compile(gl, type, src) {
     const sh = gl.createShader(type);
     gl.shaderSource(sh, src);
@@ -191,7 +166,6 @@ void main(){
     gl.uniform1f(U.uStyle, STYLES[style]);
     const speed = SPEED[style];
 
-    const readout = canvas.dataset.readout ? document.querySelector(canvas.dataset.readout) : null;
     /* Lantern keeps a light resting on the map so the hero isn't blank
        before the cursor arrives; it glides back there when the cursor leaves. */
     const rest = style === 'lantern' && mode === 'hero' ? { x: 0.42, y: 0.16, a: 0.6 } : null;
@@ -227,24 +201,11 @@ void main(){
       const [x, y] = toUV(e.clientX, e.clientY);
       state.tx = x; state.ty = y; state.amtT = mode === 'quiet' ? 0.7 : 1;
       state.dirty = true; kick();
-      if (readout && e.pointerType === 'mouse') updateReadout(e, x, y);
     }
     function onLeave(e) {
       if (wander && e && e.pointerType !== 'mouse') { wanderAt = performance.now() + 1400; return; }
       if (rest) { state.tx = rest.x; state.ty = rest.y; state.amtT = rest.a; } else state.amtT = 0;
-      state.dirty = true; kick(); if (readout) readout.classList.remove('is-on'); }
-
-    function updateReadout(e, x, y) {
-      const h = height(x, y, time, seed) + state.amt * 0.38;
-      const ft = Math.round(260 + Math.max(0, h - 0.35) * 2400);
-      const r = canvas.getBoundingClientRect();
-      const lat = 34.15 - ((e.clientY - r.top) / r.height) * 0.3;
-      const lon = 117.95 - ((e.clientX - r.left) / r.width) * 0.5;
-      readout.querySelector('[data-ro="el"]').textContent = ft.toLocaleString('en-US') + ' ft';
-      readout.querySelector('[data-ro="ll"]').textContent = lat.toFixed(3) + '° N  ' + lon.toFixed(3) + '° W';
-      readout.style.transform = `translate(${e.clientX - r.left + 18}px, ${e.clientY - r.top + 18}px)`;
-      readout.classList.add('is-on');
-    }
+      state.dirty = true; kick(); }
 
     host.addEventListener('pointermove', onMove, { passive: true });
     host.addEventListener('pointerdown', onMove, { passive: true });

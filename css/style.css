@@ -313,29 +313,6 @@ html { scrollbar-color: var(--slate) transparent; scrollbar-width: thin; }
 }
 .topo-off .topo { display: none; }
 
-.readout {
-  position: absolute;
-  top: 0; left: 0;
-  z-index: 2;
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid rgba(210, 174, 109, 0.45);
-  background: rgba(6, 12, 18, 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-size: var(--s-12);
-  line-height: 1.35;
-  font-variant-numeric: tabular-nums;
-  color: var(--paper);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-  will-change: transform;
-}
-.readout.is-on { opacity: 1; }
-.readout [data-ro='ll'] { color: var(--mist); white-space: pre; }
-
 .hero-inner {
   width: 100%;
   max-width: var(--max);
