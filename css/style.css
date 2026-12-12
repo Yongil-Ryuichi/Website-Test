@@ -403,7 +403,7 @@ html[lang='ja'] .hero-lede { max-width: 26em; }
 .hero-block > div:last-child { border-right: 0; }
 .hero-block > div { border-bottom: 0; }
 
-.hero-lede, .hero-block, .hero-kana {
+.js .hero-lede, .js .hero-block, .js .hero-kana {
   opacity: 0;
   transform: translateY(12px);
 }
@@ -427,6 +427,7 @@ html[lang='ja'] .hero-lede { max-width: 26em; }
   transition: opacity 1s 2.4s;
   pointer-events: none;
 }
+html:not(.js) .hero-hint { display: none; }
 .is-loaded .hero-hint { opacity: 1; }
 .hero-hint-mark { width: 1.5rem; height: 1px; background: var(--brass); }
 .topo-off .hero-hint { display: none; }

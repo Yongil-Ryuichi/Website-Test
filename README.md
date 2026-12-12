@@ -39,6 +39,18 @@ node tools/build-case-pages.mjs
 (The pages render their content from `data.js` in the browser. The script only
 writes the per-URL titles and share tags.)
 
+After **changing any file in `css/` or `js/`**, refresh the version stamps:
+
+```bash
+node tools/stamp-assets.mjs
+```
+
+Every page loads its CSS and JS as `style.css?v=<hash>`. GitHub Pages lets
+browsers cache files for 10 minutes, so without the stamp a returning visitor
+can get new HTML with an old stylesheet and see a broken layout. Quick edits to
+`js/data.js` on GitHub without re-stamping are fine: at worst visitors see the
+old text for up to 10 minutes.
+
 ## Photos, headshot, résumé
 
 - **Gallery:** upload to `gallery/media/`. Start a filename with a project slug (`haven-gateway-01.jpg`) to also show it on that project's page. See `gallery/media/README.md`.

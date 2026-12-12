@@ -10,6 +10,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { stampAssets } from './stamp-assets.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const sandbox = { window: {} };
@@ -38,7 +39,7 @@ const page = (p) => `<!DOCTYPE html>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="../../css/style.css">
-  <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l)l=/^ja\\b/i.test(navigator.language||'')?'ja':'en';if(l==='ja'){d.lang='ja';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js')})();</script>
+  <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l)l=/^ja\\b/i.test(navigator.language||'')?'ja':'en';if(l==='ja'){d.lang='ja';d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-loaded')},2500)})();</script>
   <script defer src="../../js/config.js"></script>
   <script defer src="../../js/i18n.js"></script>
   <script defer src="../../js/data.js"></script>
@@ -152,3 +153,4 @@ for (const p of projects) {
   writeFileSync(join(workDir, p.slug, 'index.html'), page(p));
 }
 console.log(`Wrote ${projects.length} case pages.`);
+console.log(`Stamped asset versions in ${stampAssets()} HTML file(s).`);
