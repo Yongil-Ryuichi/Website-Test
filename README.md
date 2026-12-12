@@ -1,36 +1,84 @@
-# Samuel Kammerman — Portfolio
+# Samuel Kammerman
 
-A dark, minimal, futuristic portfolio site. No frameworks, no build step —
-pure HTML/CSS/JS, ready for GitHub Pages.
+Personal site. No framework, no build step: plain HTML, CSS and JavaScript,
+served as-is by GitHub Pages.
+
+**The idea: a site plan at night.** The loud sections are live topographic
+maps (WebGL) whose contour lines rise to meet your cursor, with an elevation
+and lat/long readout. The projects are drawn as plan-view line drawings that
+sketch themselves in. The footer is a drawing title block. Between the loud
+sections, the whole page dims for the quiet ones.
+
+## What's in it
+
+- **Live terrain hero** (`js/topo.js`). A WebGL2 contour shader; the cursor raises a hill. It pauses off-screen, renders on demand with reduced motion, and falls back to a static pattern without WebGL.
+- **Plan drawings** (`js/plans.js`). One SVG per project, drawn line by line.
+- **Case study pages** (`work/<slug>/`). One per project, with facts, role, a headline number, photos and a link to the next project.
+- **⌘K / Ctrl K command menu**. Jump anywhere, open projects, copy your email, switch language. Press `/` too. It doubles as the mobile menu.
+- **English / 日本語**. Every string is translated. The site remembers the choice, defaults to Japanese for Japanese browsers, and `?lang=ja` links straight to it.
+- **Now and Off the clock**. What you're focused on, your sports ranked, and a golf scorecard with your handicap.
+- **Gallery** (`gallery.html`). Lists `gallery/media/` automatically, with project filters and a keyboard-friendly lightbox.
+- **The small things**: variable-font letters that widen on load and swell toward the cursor in the contact section, Pacific and Eastern clocks, page transitions, a 404 page ("This lot is vacant."), a share image, and full keyboard and reduced-motion support.
+
+## Editing content
+
+| To change | Edit |
+| --- | --- |
+| Projects, Now list, sports, golf | `js/data.js` (English and Japanese side by side) |
+| Any interface wording | `js/i18n.js` |
+| Email and LinkedIn | `js/config.js` |
+| Colors, type, layout | `css/style.css` (tokens at the top) |
+| A project's drawing | `js/plans.js` |
+
+After **adding, removing or renaming a project**, regenerate the page shells:
+
+```bash
+node tools/build-case-pages.mjs
+```
+
+(The pages render their content from `data.js` in the browser. The script only
+writes the per-URL titles and share tags.)
+
+## Photos, headshot, résumé
+
+- **Gallery:** upload to `gallery/media/`. Start a filename with a project slug (`haven-gateway-01.jpg`) to also show it on that project's page. See `gallery/media/README.md`.
+- **Headshot:** `assets/img/headshot.jpg`. Until then, a contour monogram stands in.
+- **Résumé:** `assets/resume.pdf`. The download button and menu entry appear once the file exists.
+
+## Custom domain
+
+1. Add a `CNAME` file at the repo root containing just the domain (e.g. `samkammerman.com`).
+2. Point DNS at GitHub Pages (Settings → Pages shows the records).
+3. Make the `og:image` tags absolute (`https://yourdomain/assets/og.png`) so link previews show the image everywhere.
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. (Opening `index.html` as a file works too, but
+the gallery and résumé checks need a server.)
 
 ## Structure
 
 ```
-index.html          Main page (hero, stats, about, work, beyond, contact)
-gallery.html        Auto-updating media gallery
-css/style.css       All styling (cursor, scrollbar, grain, animations)
-js/main.js          Cursor, preloader, reveals, counters, clocks
-js/gallery.js       Gallery loader (GitHub API + manifest fallback)
-gallery/media/      Drop images & videos here — they show up on the Gallery page
+index.html            Home: hero, about, work, now, contact
+gallery.html          Gallery
+404.html              Not-found page
+work/<slug>/          Case study pages (generated shells)
+css/style.css         Everything visual
+js/config.js          Email + LinkedIn
+js/i18n.js            Interface strings (EN / JA)
+js/data.js            Projects, Now, sports
+js/plans.js           Plan drawings
+js/app.js             Language, command menu, toasts, tone, clocks
+js/topo.js            WebGL terrain
+js/home.js            Homepage behavior
+js/case.js            Case study rendering
+js/media.js           Media listing + lightbox
+js/gallery.js         Gallery page
+assets/               Favicon, share image, headshot, résumé
+gallery/media/        Your photos and videos
+tools/                Page-shell generator
 ```
-
-## The small things
-
-- Custom two-part cursor (dot + lagging ring, morphs on hover, "VIEW" on work items)
-- Custom champagne-gold scrollbar
-- Film-grain overlay
-- Character-by-character hero type reveal with preloader counter
-- Animated stat counters, scroll-triggered reveals, pausable marquee
-- Live local-time clock in the nav and footer
-- Custom text selection color
-- Respects `prefers-reduced-motion`
-
-## Updating the gallery
-
-Upload images/videos to `gallery/media/` — the Gallery page lists the folder
-automatically via the GitHub API. Direct upload link:
-https://github.com/Yongil-Ryuichi/Website-Test/upload/main/gallery/media
-
-## Hosting
-
-Enable GitHub Pages (Settings → Pages → Deploy from branch) and the site is live.

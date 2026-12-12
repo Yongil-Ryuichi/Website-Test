@@ -1,0 +1,197 @@
+/* ============================================================
+   Homepage: hero type, project list + plan sheet,
+   Now / Off the clock panels, contact finale, portrait slot.
+   ============================================================ */
+
+(function () {
+  'use strict';
+  const SK = window.SK;
+  const $ = (s) => document.querySelector(s);
+
+  /* ---------- Hero name: letters widen into place ---------- */
+  document.querySelectorAll('[data-split]').forEach((line, li) => {
+    const text = line.textContent;
+    line.textContent = '';
+    line.setAttribute('aria-hidden', 'true');
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'ch';
+      s.style.setProperty('--i', i + li * 4);
+      s.textContent = ch;
+      line.appendChild(s);
+    });
+  });
+  requestAnimationFrame(() => document.body.classList.add('is-loaded'));
+
+  function paintHint() {
+    const el = $('#heroHint');
+    if (el) el.textContent = SK.t(SK.finePointer ? 'hero.hint.fine' : 'hero.hint.touch');
+  }
+
+  /* ---------- Portrait slot ---------- */
+  const portrait = $('.portrait');
+  if (portrait) {
+    const img = portrait.querySelector('img');
+    const ok = () => portrait.classList.add('has-photo');
+    if (img.complete && img.naturalWidth) ok();
+    img.addEventListener('load', ok);
+    img.addEventListener('error', () => img.remove());
+  }
+
+  /* ---------- Work list + plan sheet ---------- */
+  const list = $('#workList');
+  const sheetDraw = $('#sheetDraw');
+  let activeSlug = null;
+
+  function renderWork() {
+    list.innerHTML = '';
+    SK.projects.forEach((p) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.className = 'work-item';
+      a.href = 'work/' + p.slug + '/';
+      a.dataset.slug = p.slug;
+      a.innerHTML = '<span class="work-name"></span><span class="work-meta"><span></span><span></span></span><span class="work-thumb" aria-hidden="true"></span>';
+      a.querySelector('.work-name').textContent = SK.pick(p.name);
+      const [loc, size] = a.querySelectorAll('.work-meta span');
+      loc.textContent = SK.pick(p.location);
+      size.textContent = SK.pick(p.size);
+      a.querySelector('.work-thumb').innerHTML = SK.plan(p.slug);
+      a.addEventListener('pointerenter', () => show(p.slug));
+      a.addEventListener('focus', () => show(p.slug));
+      li.appendChild(a);
+      list.appendChild(li);
+    });
+    const keep = activeSlug;
+    activeSlug = null;
+    show(keep || SK.projects[0].slug, true);
+  }
+
+  function show(slug, quiet) {
+    if (slug === activeSlug) return;
+    activeSlug = slug;
+    const p = SK.projects.find((x) => x.slug === slug);
+    if (!p) return;
+    list.querySelectorAll('.work-item').forEach((a) => a.classList.toggle('is-active', a.dataset.slug === slug));
+    sheetDraw.innerHTML = SK.plan(slug);
+    const svg = sheetDraw.firstElementChild;
+    SK.stagger(svg);
+    if (!quiet || !SK.reduceMotion) svg.classList.add('is-drawing');
+    $('#sheetName').textContent = SK.pick(p.name);
+    $('#sheetLoc').textContent = SK.pick(p.location);
+    $('#sheetSize').textContent = SK.pick(p.size);
+    $('#sheetNo').textContent = p.sheet;
+  }
+
+  /* Draw the first sheet when the section scrolls in, not on load. */
+  const sheet = $('#sheet');
+  if (sheet) {
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const svg = sheetDraw.firstElementChild;
+      if (svg) { svg.classList.remove('is-drawing'); void svg.getBoundingClientRect(); svg.classList.add('is-drawing'); }
+    }, { threshold: 0.35 });
+    io.observe(sheet);
+  }
+
+  /* ---------- Now + sports ---------- */
+  function renderNow() {
+    $('#nowUpdated').textContent = SK.t('now.updated', { date: SK.formatMonth(SK.updated) });
+    const ul = $('#nowList');
+    ul.innerHTML = '';
+    SK.now.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = SK.pick(item);
+      ul.appendChild(li);
+    });
+
+    const ol = $('#sportsList');
+    ol.innerHTML = '';
+    SK.sports.forEach((s) => {
+      const li = document.createElement('li');
+      li.innerHTML = '<span class="sport-name"></span><span class="sport-note"></span>';
+      li.firstChild.textContent = SK.pick(s.name);
+      li.lastChild.textContent = SK.pick(s.note);
+      ol.appendChild(li);
+    });
+
+    $('#golfHcp').textContent = SK.golf.handicap;
+    $('#golfCourse').textContent = SK.pick(SK.golf.course);
+    $('#golfPlace').textContent = SK.pick(SK.golf.place);
+  }
+
+  const holes = $('.scorecard-holes');
+  if (holes) {
+    for (let i = 1; i <= 18; i++) {
+      const c = document.createElement('span');
+      c.textContent = i;
+      holes.appendChild(c);
+    }
+  }
+
+  /* ---------- Contact: letters swell toward the cursor ---------- */
+  const title = $('#contactTitle');
+  let chars = [];
+  function splitTitle() {
+    const text = SK.t('contact.title');
+    title.textContent = '';
+    title.setAttribute('aria-label', text);
+    chars = [];
+    text.split(/(\s+)/).forEach((part) => {
+      if (/^\s+$/.test(part)) { title.appendChild(document.createTextNode(' ')); return; }
+      const word = document.createElement('span');
+      word.className = 'word';
+      word.setAttribute('aria-hidden', 'true');
+      [...part].forEach((ch) => {
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = ch;
+        word.appendChild(s);
+        chars.push(s);
+      });
+      title.appendChild(word);
+    });
+    measure();
+  }
+
+  let centers = [];
+  function measure() {
+    chars.forEach((c) => c.style.setProperty('--p', 0));
+    centers = chars.map((c) => {
+      const r = c.getBoundingClientRect();
+      return [r.left + r.width / 2 + window.scrollX, r.top + r.height / 2 + window.scrollY];
+    });
+  }
+
+  if (title && !SK.reduceMotion && SK.finePointer) {
+    const host = $('.contact');
+    let px = -9999, py = -9999, raf = 0;
+    const paint = () => {
+      raf = 0;
+      chars.forEach((c, i) => {
+        const dx = centers[i][0] - px, dy = centers[i][1] - py;
+        const p = Math.max(0, 1 - Math.hypot(dx, dy) / 260);
+        c.style.setProperty('--p', (p * p * (3 - 2 * p)).toFixed(3));
+      });
+    };
+    host.addEventListener('pointerenter', measure);
+    host.addEventListener('pointermove', (e) => {
+      px = e.pageX; py = e.pageY;
+      if (!raf) raf = requestAnimationFrame(paint);
+    });
+    host.addEventListener('pointerleave', () => { px = py = -9999; if (!raf) raf = requestAnimationFrame(paint); });
+    window.addEventListener('resize', measure);
+  }
+
+  /* ---------- Language changes ---------- */
+  function renderAll() {
+    paintHint();
+    renderWork();
+    renderNow();
+    if (title) splitTitle();
+  }
+  renderAll();
+  SK.onLang(renderAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+})();
