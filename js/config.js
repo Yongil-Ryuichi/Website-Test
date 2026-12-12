@@ -9,6 +9,6 @@
 window.SK = window.SK || {};
 
 SK.config = {
-  email: '',
-  linkedin: 'https://www.linkedin.com/in/samkammerman'
+  email: 'kammerman.sam@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/samuelkammerman/'
 };
