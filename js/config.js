@@ -10,5 +10,8 @@ window.SK = window.SK || {};
 
 SK.config = {
   email: 'kammerman.sam@gmail.com',
-  linkedin: 'https://www.linkedin.com/in/samuelkammerman/'
+  linkedin: 'https://www.linkedin.com/in/samuelkammerman/',
+  // Hero/contact background: 'lantern', 'stipple', 'calm' or 'original'.
+  // Preview any of them with ?bg=<name> in the address bar.
+  background: 'lantern'
 };

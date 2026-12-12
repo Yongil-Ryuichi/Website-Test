@@ -18,7 +18,7 @@ void main(){ gl_Position = vec4(p, 0.0, 1.0); }`;
   const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes;
-uniform float uTime, uAmt, uIntro, uQuiet, uSeed;
+uniform float uTime, uAmt, uIntro, uQuiet, uSeed, uStyle, uDot;
 uniform vec2 uMouse;
 out vec4 o;
 
@@ -46,30 +46,69 @@ float iso(float v, float w){
   float fw = fwidth(v);
   return 1.0 - smoothstep(0.0, fw * w, abs(fract(v - 0.5) - 0.5));
 }
+const float N = 22.0;
+const vec3 BG    = vec3(0.043, 0.086, 0.133);
+const vec3 SLATE = vec3(0.235, 0.325, 0.420);
+const vec3 BRASS = vec3(0.824, 0.682, 0.427);
+
 void main(){
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+  vec2 s = gl_FragCoord.xy / uRes;
+  float q = 1.0 - uQuiet * 0.45;
+  float d = length(uv - uMouse);
+  vec3 col = BG;
+  /* Calmer styles keep the lower left (where the text sits) darkest. */
+  vec2 vc = uStyle < 0.5 ? vec2(0.62, 0.62) : vec2(0.72, 0.7);
+  float vig = smoothstep(1.25, 0.25, length((s - vc) * vec2(1.0, 1.25)));
+
+  if (uStyle > 1.5 && uStyle < 2.5) {
+    /* STIPPLE: the terrain as a field of survey dots. Dots on a contour
+       line swell and the index lines turn brass; the cursor lifts them. */
+    vec2 c = (floor(gl_FragCoord.xy / uDot) + 0.5) * uDot;
+    vec2 cuv = (c - 0.5 * uRes) / uRes.y;
+    float h = height(cuv);
+    float on  = 1.0 - smoothstep(0.04, 0.12, abs(fract(h * N - 0.5) - 0.5));
+    float onM = 1.0 - smoothstep(0.008, 0.025, abs(fract(h * N / 5.0 - 0.5) - 0.5));
+    float dc = length(cuv - uMouse);
+    float lamp = uAmt * exp(-dc * dc * 7.0);
+    float r = uDot * (0.06 + 0.12 * on + 0.1 * lamp * on);
+    float dotm = 1.0 - smoothstep(r - 0.7, r + 0.7, length(gl_FragCoord.xy - c));
+    float reveal = smoothstep(h - 0.05, h + 0.05, uIntro * 1.9 - 0.1);
+    col = mix(col, SLATE, dotm * (0.12 + 0.4 * on) * reveal * q);
+    col = mix(col, BRASS, dotm * max(onM * 0.45, lamp * on * 0.95) * reveal * q);
+    col = mix(BG * 0.72, col, vig);
+    o = vec4(col, 1.0);
+    return;
+  }
+
   float h = height(uv);
-  float N = 22.0;
   float minor = iso(h * N, 1.1);
   float major = iso(h * N / 5.0, 1.6);
-
-  vec3 bg    = vec3(0.043, 0.086, 0.133);
-  vec3 slate = vec3(0.235, 0.325, 0.420);
-  vec3 brass = vec3(0.824, 0.682, 0.427);
-
-  float d = length(uv - uMouse);
-  float glow = uAmt * exp(-d * d * 5.0);
   float reveal = smoothstep(h - 0.05, h + 0.05, uIntro * 1.9 - 0.1);
-  float q = 1.0 - uQuiet * 0.45;
 
-  vec3 col = bg;
-  col = mix(col, slate, minor * 0.5 * reveal * q);
-  col = mix(col, brass, major * (0.5 + 0.5 * glow) * reveal * q);
-  col = mix(col, brass, minor * glow * 0.55 * reveal);
-
-  vec2 s = gl_FragCoord.xy / uRes;
-  float vig = smoothstep(1.25, 0.25, length((s - vec2(0.62, 0.62)) * vec2(1.0, 1.25)));
-  col = mix(bg * 0.72, col, vig);
+  if (uStyle < 0.5) {
+    /* ORIGINAL: full-strength contours, brass index lines. */
+    float glow = uAmt * exp(-d * d * 5.0);
+    col = mix(col, SLATE, minor * 0.5 * reveal * q);
+    col = mix(col, BRASS, major * (0.5 + 0.5 * glow) * reveal * q);
+    col = mix(col, BRASS, minor * glow * 0.55 * reveal);
+  } else if (uStyle < 1.5) {
+    /* LANTERN: the map is barely there until the cursor (or, on a
+       phone, a drifting light) shines on it. */
+    float lamp = uAmt * exp(-d * d * 9.0);
+    col = mix(col, SLATE, minor * 0.13 * reveal * q);
+    col = mix(col, SLATE, major * 0.3 * reveal * q);
+    col = mix(col, BRASS, major * lamp * 0.95 * reveal);
+    col = mix(col, BRASS * 0.8, minor * lamp * 0.6 * reveal);
+    col += BRASS * lamp * 0.03;
+  } else {
+    /* CALM: the same drawing, quieter: thin slate lines, faint brass. */
+    float glow = uAmt * exp(-d * d * 6.0);
+    col = mix(col, SLATE, minor * 0.24 * reveal * q);
+    col = mix(col, BRASS, major * (0.22 + 0.4 * glow) * reveal * q);
+    col = mix(col, BRASS, minor * glow * 0.25 * reveal);
+  }
+  col = mix(BG * 0.72, col, vig);
   o = vec4(col, 1.0);
 }`;
 
@@ -105,6 +144,21 @@ void main(){
     return sh;
   }
 
+  /* Background style. Default lives in js/config.js; ?bg=<name> previews
+     another for the rest of the visit. */
+  const STYLES = { original: 0, lantern: 1, stipple: 2, calm: 3 };
+  const SPEED = { original: 1, lantern: 0.35, stipple: 0.3, calm: 0.3 };
+  let style = (SK.config && SK.config.background) || 'lantern';
+  try {
+    const asked = new URLSearchParams(location.search).get('bg');
+    if (asked && asked in STYLES) sessionStorage.setItem('sk-bg', asked);
+    const kept = sessionStorage.getItem('sk-bg');
+    if (kept && kept in STYLES) style = kept;
+  } catch (e) { /* storage blocked: use the default */ }
+  if (!(style in STYLES)) style = 'lantern';
+  SK.background = style;
+  document.documentElement.dataset.bg = style;
+
   function Topo(canvas) {
     const mode = canvas.dataset.topo || 'hero';
     const host = canvas.closest('[data-topo-host]') || canvas.parentElement;
@@ -129,14 +183,20 @@ void main(){
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
     const U = {};
-    ['uRes', 'uTime', 'uAmt', 'uIntro', 'uQuiet', 'uSeed', 'uMouse'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
+    ['uRes', 'uTime', 'uAmt', 'uIntro', 'uQuiet', 'uSeed', 'uMouse', 'uStyle', 'uDot'].forEach((n) => { U[n] = gl.getUniformLocation(prog, n); });
 
     const seed = mode === 'quiet' ? 7.3 : 0.0;
     gl.uniform1f(U.uQuiet, mode === 'quiet' ? 1 : 0);
     gl.uniform1f(U.uSeed, seed);
+    gl.uniform1f(U.uStyle, STYLES[style]);
+    const speed = SPEED[style];
 
     const readout = canvas.dataset.readout ? document.querySelector(canvas.dataset.readout) : null;
+    /* Lantern keeps a light resting on the map so the hero isn't blank
+       before the cursor arrives; it glides back there when the cursor leaves. */
+    const rest = style === 'lantern' && mode === 'hero' ? { x: 0.42, y: 0.16, a: 0.6 } : null;
     const state = { w: 1, h: 1, tx: 0.35, ty: 0.05, mx: 0.35, my: 0.05, amt: 0, amtT: 0, visible: false, introStart: 0, raf: 0, dirty: true };
+    if (rest) { state.tx = state.mx = rest.x; state.ty = state.my = rest.y; state.amtT = rest.a; }
     const T0 = 40;
     let time = T0;
 
@@ -149,6 +209,7 @@ void main(){
       canvas.height = Math.round(state.h * dpr);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.uniform2f(U.uRes, canvas.width, canvas.height);
+      gl.uniform1f(U.uDot, 11 * dpr);
       state.dirty = true; kick();
     }
 
@@ -170,7 +231,8 @@ void main(){
     }
     function onLeave(e) {
       if (wander && e && e.pointerType !== 'mouse') { wanderAt = performance.now() + 1400; return; }
-      state.amtT = 0; state.dirty = true; kick(); if (readout) readout.classList.remove('is-on'); }
+      if (rest) { state.tx = rest.x; state.ty = rest.y; state.amtT = rest.a; } else state.amtT = 0;
+      state.dirty = true; kick(); if (readout) readout.classList.remove('is-on'); }
 
     function updateReadout(e, x, y) {
       const h = height(x, y, time, seed) + state.amt * 0.38;
@@ -205,7 +267,7 @@ void main(){
       state.mx += (state.tx - state.mx) * 0.08;
       state.my += (state.ty - state.my) * 0.08;
       state.amt += (state.amtT - state.amt) * 0.05;
-      if (!reduce) time = T0 + now / 1000;
+      if (!reduce) time = T0 + (now / 1000) * speed;
 
       gl.uniform1f(U.uTime, time);
       gl.uniform1f(U.uAmt, state.amt);

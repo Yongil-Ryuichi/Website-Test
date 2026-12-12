@@ -12,6 +12,9 @@ sections, the whole page dims for the quiet ones.
 ## What's in it
 
 - **Live terrain hero** (`js/topo.js`). A WebGL2 contour shader; the cursor raises a hill. It pauses off-screen, renders on demand with reduced motion, and falls back to a static pattern without WebGL.
+  Four styles, set with `background` in `js/config.js` (preview any with `?bg=<name>`):
+  `lantern` (default: faint map, the cursor shines a light on it), `stipple` (contours as survey dots),
+  `calm` (the original drawing, quieter and slower) and `original` (full strength).
 - **Plan drawings** (`js/plans.js`). One SVG per project, drawn line by line.
 - **Case study pages** (`work/<slug>/`). One per project, with facts, role, a headline number, photos and a link to the next project.
 - **⌘K / Ctrl K command menu**. Jump anywhere, open projects, copy your email, switch language. Press `/` too. It doubles as the mobile menu.
@@ -26,7 +29,7 @@ sections, the whole page dims for the quiet ones.
 | --- | --- |
 | Projects, Now list, sports, golf | `js/data.js` (English, Japanese and Korean side by side) |
 | Any interface wording | `js/i18n.js` |
-| Email and LinkedIn | `js/config.js` |
+| Email, LinkedIn, background style | `js/config.js` |
 | Colors, type, layout | `css/style.css` (tokens at the top) |
 | A project's drawing | `js/plans.js` |
 
@@ -80,7 +83,7 @@ gallery.html          Gallery
 404.html              Not-found page
 work/<slug>/          Case study pages (generated shells)
 css/style.css         Everything visual
-js/config.js          Email + LinkedIn
+js/config.js          Email, LinkedIn, background style
 js/i18n.js            Interface strings (EN / JA / KO)
 js/data.js            Projects, Now, sports
 js/plans.js           Plan drawings
