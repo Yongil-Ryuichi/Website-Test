@@ -61,7 +61,7 @@ const page = (p) => `<!DOCTYPE html>
       <a href="../../index.html#work" data-i18n="nav.work" aria-current="page">Work</a>
       <a href="../../index.html#now" data-i18n="nav.now">Now</a>
       <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
-      <a href="../../gallery.html" data-i18n="nav.gallery">Gallery</a>
+      <a href="../../gallery.html" data-gallery-link hidden data-i18n="nav.gallery">Gallery</a>
     </nav>
     <div class="nav-tools">
       <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Language">

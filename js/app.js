@@ -19,6 +19,12 @@
   SK.lang = SK.langs.includes(doc.lang) ? doc.lang : 'en';
   SK.hasEmail = Boolean(cfg.email);
 
+  /* Gallery link stays in the markup, hidden until config.showGallery. */
+  if (cfg.showGallery) {
+    const reveal = () => document.querySelectorAll('[data-gallery-link]').forEach((a) => { a.hidden = false; });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+  }
+
   /* ---------- i18n ---------- */
   const langListeners = [];
   SK.t = function (key, vars) {
@@ -163,7 +169,7 @@
       { group: 'palette.go', key: 'pa.work', kw: 'work projects portfolio 実績', run: () => go(home('#work')) },
       { group: 'palette.go', key: 'pa.now', kw: 'now current sports golf soccer いま', run: () => go(home('#now')) },
       { group: 'palette.go', key: 'pa.contact', kw: 'contact email hire 連絡', run: () => go(home('#contact')) },
-      { group: 'palette.go', key: 'pa.gallery', kw: 'gallery photos video ギャラリー 写真', run: () => go(SK.root + 'gallery.html') }
+      cfg.showGallery && { group: 'palette.go', key: 'pa.gallery', kw: 'gallery photos video ギャラリー 写真', run: () => go(SK.root + 'gallery.html') }
     ];
     (SK.projects || []).forEach((p) => {
       list.push({
@@ -186,7 +192,7 @@
       ...LANG_ACTIONS.filter((l) => l.code !== SK.lang).map((l) => ({ group: 'palette.actions', label: () => l.label, kw: l.kw, run: () => SK.setLang(l.code) })),
       { group: 'palette.actions', key: 'pa.top', kw: 'top scroll up 上部', run: () => window.scrollTo({ top: 0, behavior: SK.reduceMotion ? 'auto' : 'smooth' }) }
     );
-    return list;
+    return list.filter(Boolean);
   }
 
   /* Each language offers itself in its own words, whatever the page is in. */

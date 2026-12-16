@@ -29,7 +29,7 @@ sections, the whole page dims for the quiet ones.
 | --- | --- |
 | Projects, Now list, sports, golf | `js/data.js` (English, Japanese and Korean side by side) |
 | Any interface wording | `js/i18n.js` |
-| Email, LinkedIn, background style | `js/config.js` |
+| Email, LinkedIn, background style, gallery link on/off | `js/config.js` |
 | Colors, type, layout | `css/style.css` (tokens at the top) |
 | A project's drawing | `js/plans.js` |
 
@@ -56,7 +56,7 @@ old text for up to 10 minutes.
 
 ## Photos, headshot, résumé
 
-- **Gallery:** upload to `gallery/media/`. Start a filename with a project slug (`haven-gateway-01.jpg`) to also show it on that project's page. See `gallery/media/README.md`.
+- **Gallery:** upload to `gallery/media/`. Start a filename with a project slug (`haven-gateway-01.jpg`) to also show it on that project's page. See `gallery/media/README.md`. The Gallery link is hidden from the top bar and Menu until you set `showGallery: true` in `js/config.js`.
 - **Headshot:** `assets/img/headshot.jpg`. Until then, a contour monogram stands in.
 - **Résumé:** `assets/resume.pdf`. The download button and menu entry appear once the file exists.
 
@@ -83,7 +83,7 @@ gallery.html          Gallery
 404.html              Not-found page
 work/<slug>/          Case study pages (generated shells)
 css/style.css         Everything visual
-js/config.js          Email, LinkedIn, background style
+js/config.js          Email, LinkedIn, background, gallery switch
 js/i18n.js            Interface strings (EN / JA / KO)
 js/data.js            Projects, Now, sports
 js/plans.js           Plan drawings
