@@ -57,11 +57,11 @@ const page = (p) => `<!DOCTYPE html>
       <span>Samuel Kammerman</span>
     </a>
     <nav class="nav-links" data-i18n-attr="aria-label:nav.primary" aria-label="Primary">
-      <a href="../../index.html#work" data-i18n="nav.work" aria-current="page">Work</a>
       <a href="../../index.html#about" data-i18n="nav.about">About</a>
+      <a href="../../index.html#work" data-i18n="nav.work" aria-current="page">Work</a>
       <a href="../../index.html#now" data-i18n="nav.now">Now</a>
-      <a href="../../gallery.html" data-i18n="nav.gallery">Gallery</a>
       <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
+      <a href="../../gallery.html" data-i18n="nav.gallery">Gallery</a>
     </nav>
     <div class="nav-tools">
       <div class="lang" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Language">

@@ -159,8 +159,8 @@
   function actions() {
     const list = [
       { group: 'palette.go', key: 'pa.home', kw: 'home top start ホーム', run: () => go(isHome ? '#top' : SK.root + 'index.html') },
-      { group: 'palette.go', key: 'pa.work', kw: 'work projects portfolio 実績', run: () => go(home('#work')) },
       { group: 'palette.go', key: 'pa.about', kw: 'about bio education 経歴', run: () => go(home('#about')) },
+      { group: 'palette.go', key: 'pa.work', kw: 'work projects portfolio 実績', run: () => go(home('#work')) },
       { group: 'palette.go', key: 'pa.now', kw: 'now current sports golf soccer いま', run: () => go(home('#now')) },
       { group: 'palette.go', key: 'pa.contact', kw: 'contact email hire 連絡', run: () => go(home('#contact')) },
       { group: 'palette.go', key: 'pa.gallery', kw: 'gallery photos video ギャラリー 写真', run: () => go(SK.root + 'gallery.html') }
