@@ -18,6 +18,45 @@
   const join = (arr, fn) => arr.map(fn).join('');
 
   const plans = {
+    'brea-corporate-park': () => {
+      let s = P('M24 24 H456 V320 H24 Z', 'sl dash');
+      s += R(52, 48, 376, 252, 'sl', 26);
+      const b = [[76, 72, 96, 56], [192, 72, 96, 56], [308, 72, 96, 56], [76, 148, 72, 64], [332, 148, 72, 64], [120, 232, 100, 44], [260, 232, 100, 44]];
+      b.forEach(([x, y, w, h], i) => { s += R(x, y, w, h) + T(x + w / 2, y + h / 2 + 5, `B${i + 1}`, 'tx tx-sm'); });
+      [[150, 174], [186, 210]].forEach(([y1, y2]) => { s += join(range(168, 312, 12), (x) => L(x, y1, x, y2, 'sl')); });
+      s += T(24, 344, 'Office campus, sold by building', 'tx tx-sm', 'start');
+      s += T(456, 344, '7 buildings, 230,675 SF', 'tx tx-sm', 'end');
+      return s;
+    },
+
+    'site-diligence': () => {
+      let s = L(20, 40, 460, 40, 'sl') + L(20, 62, 460, 62, 'sl') + L(20, 51, 460, 51, 'sl dash');
+      s += T(24, 32, 'Freeway', 'tx tx-sm', 'start');
+      s += P('M50 90 H430 V318 H50 Z');
+      s += L(250, 90, 250, 318, 'sl') + L(340, 90, 340, 318, 'sl') + L(250, 204, 430, 204, 'sl');
+      s += L(30, 150, 450, 150, 'sl dash') + T(422, 142, '500 FT', 'tx tx-sm', 'end');
+      [[176, 8], [214, 8], [252, 7]].forEach(([y, n]) => { s += join(range(64, 64 + (n - 1) * 21, 21), (x) => R(x, y, 16, 24, 'sl')); });
+      s += T(148, 300, '23 entitled units', 'tx tx-sm');
+      s += T(295, 184, 'Phase I', 'tx tx-sm') + T(385, 184, 'ALTA', 'tx tx-sm') + T(295, 266, 'Zoning', 'tx tx-sm') + T(385, 266, 'Appraisal', 'tx tx-sm');
+      [[50, 90], [430, 90], [430, 318], [50, 318]].forEach(([x, y]) => { s += C(x, y, 4, 'pt'); });
+      s += T(456, 344, '3 sites', 'tx tx-sm', 'end');
+      return s;
+    },
+
+    'pickleball': () => {
+      let s = R(30, 40, 420, 260);
+      const court = (x, y) =>
+        R(x, y, 64, 104) + L(x - 6, y + 52, x + 70, y + 52, 'sl') +
+        L(x, y + 36, x + 64, y + 36, 'sl') + L(x, y + 68, x + 64, y + 68, 'sl') +
+        L(x + 32, y, x + 32, y + 36, 'sl') + L(x + 32, y + 68, x + 32, y + 104, 'sl');
+      [50, 155, 260, 365].forEach((x) => { s += court(x, 56); });
+      [102, 208, 314].forEach((x) => { s += court(x, 180); });
+      range(30, 450, 105).forEach((x) => { s += R(x - 4, 166, 8, 8, 'pt'); });
+      s += T(30, 326, 'Columns kept', 'tx tx-sm', 'start');
+      s += T(450, 326, '7 courts, about 25,000 SF', 'tx tx-sm', 'end');
+      return s;
+    },
+
     'haven-gateway': () =>
       P('M30 36 H450 V332 H30 Z', 'sl dash') +
       L(70, 66, 410, 66, 'sl') + join(range(74, 404, 11), (x) => L(x, 44, x, 66, 'sl')) +
@@ -36,7 +75,7 @@
       let s = '';
       const hotels = [60, 150, 240];
       hotels.forEach((y, i) => { s += R(28, y, 92, 48) + T(74, y + 29, `Hotel ${i + 1}`); });
-      s += T(74, 50, 'Market A', 'tx tx-sm') + T(74, 232, 'Market B', 'tx tx-sm');
+      s += T(74, 50, '325 rooms', 'tx tx-sm');
       hotels.forEach((y) => { s += P(`M120 ${y + 24} C 155 ${y + 24}, 150 176, 186 176`, 'sl'); });
       s += R(186, 136, 96, 80) + T(234, 174, 'n8n', 'tx tx-lg') + T(234, 196, 'Python', 'tx tx-sm');
       const agents = [96, 176, 256];
@@ -44,7 +83,7 @@
         s += P(`M282 176 C 300 176, 296 ${y}, 316 ${y}`, 'sl') + C(338, y, 22) + T(338, y + 4, 'LLM', 'tx tx-sm');
         s += P(`M360 ${y} C 376 ${y}, 372 176, 388 176`, 'sl');
       });
-      s += T(338, 62, 'Agents', 'tx tx-sm');
+      s += T(338, 62, 'Checks', 'tx tx-sm');
       s += R(388, 116, 72, 120) + L(396, 226, 452, 226, 'sl');
       [[398, 30], [412, 52], [426, 40], [440, 70]].forEach(([x, h]) => { s += R(x, 226 - h, 8, h); });
       s += T(424, 108, 'Dashboards', 'tx tx-sm');
@@ -59,14 +98,14 @@
       [150, 204].forEach((y) => { s += L(36, y, 444, y, 'sl') + join(range(36, 444, 12), (x) => L(x, y - 12, x, y + 12, 'sl')); });
       s += R(36, 248, 408, 56) + join([104, 172, 240, 308, 376], (x) => L(x, 248, x, 304));
       s += T(240, 328, 'Multi-tenant retail', 'tx tx-sm');
-      s += T(444, 238, '201,304 SF, 235 keys', 'tx tx-sm', 'end');
+      s += T(444, 238, '2 hotels, 235 rooms', 'tx tx-sm', 'end');
       return s;
     },
 
     'ev-charging': () => {
       let s = '';
       [20, 170, 320].forEach((x0, i) => {
-        s += R(x0 + 10, 44, 120, 84) + T(x0 + 70, 90, `Property ${i + 1}`);
+        s += R(x0 + 10, 44, 120, 84) + T(x0 + 70, 90, ['Medical office', 'Hotel', 'Hotel'][i]);
         s += L(x0 + 10, 206, x0 + 130, 206, 'sl') + join(range(x0 + 10, x0 + 130, 15), (x) => L(x, 182, x, 206, 'sl'));
         [x0 + 32, x0 + 92].forEach((cx) => {
           s += R(cx - 6, 214, 12, 18, 'pl', 2) + P(`M${cx + 1} 217 L${cx - 2} 223 H${cx + 2} L${cx - 1} 229`);
@@ -74,7 +113,7 @@
         });
       });
       s += L(30, 280, 450, 280) + T(240, 304, 'Utility service', 'tx tx-sm');
-      s += T(240, 330, '6 chargers, 3 properties', 'tx tx-sm');
+      s += T(240, 330, '3 sites, SCE Charge Ready', 'tx tx-sm');
       return s;
     },
 
@@ -109,7 +148,7 @@
       [70, 150, 235, 320, 395].forEach((x) => { s += P(`M${x} 150 v-16 a16 16 0 0 1 16 16`, 'sl'); });
       [60, 140, 220, 320, 400].forEach((x) => { s += P(`M${x} 190 v16 a16 16 0 0 0 16 -16`, 'sl'); });
       s += T(82, 100, 'Unit', 'tx tx-sm') + T(167, 100, 'Unit', 'tx tx-sm') + T(335, 100, 'Unit', 'tx tx-sm') + T(240, 260, 'Unit', 'tx tx-sm');
-      s += T(440, 326, '36,045 SF', 'tx', 'end') + T(40, 326, 'Gut renovation, condo conversion', 'tx tx-sm', 'start');
+      s += T(440, 326, '36,045 SF', 'tx', 'end') + T(40, 326, 'Office renovation, trade bids', 'tx tx-sm', 'start');
       return s;
     },
 
