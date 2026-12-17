@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@300..800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=1929af2b">
+  <link rel="stylesheet" href="css/style.css?v=cd70cc0d">
   <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l){l=(navigator.language||'').slice(0,2).toLowerCase();}if(l!=='ja'&&l!=='ko')l='en';if(l!=='en'){d.lang=l;d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-loaded')},2500)})();</script>
-  <script defer src="js/config.js?v=e321a3f5"></script>
-  <script defer src="js/i18n.js?v=7984d061"></script>
+  <script defer src="js/config.js?v=f31e3e92"></script>
+  <script defer src="js/i18n.js?v=49f84e24"></script>
   <script defer src="js/data.js?v=0ccde1a7"></script>
   <script defer src="js/plans.js?v=3d67ceef"></script>
-  <script defer src="js/app.js?v=74587e75"></script>
+  <script defer src="js/app.js?v=75c5d9c3"></script>
   <script defer src="js/topo.js?v=9fec7315"></script>
-  <script defer src="js/home.js?v=e1620114"></script>
+  <script defer src="js/home.js?v=81602368"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -37,6 +37,7 @@
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#now" data-i18n="nav.now">Now</a>
+      <a href="#downloads" data-downloads-link hidden data-i18n="nav.downloads">Résumé</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
       <a href="gallery.html" data-gallery-link hidden data-i18n="nav.gallery">Gallery</a>
     </nav>
@@ -102,7 +103,7 @@
             <div><dt data-i18n="about.tools">Tools</dt><dd>Excel, CoStar, Esri, Bluebeam, OpenSpace, Power BI, Tableau, Python, n8n, LLM APIs</dd></div>
           </dl>
 
-          <a class="btn btn-quiet" href="assets/resume.pdf" download data-resume hidden><span data-i18n="about.resume">Download résumé (PDF)</span></a>
+          <a class="btn btn-quiet" href="#downloads" data-resume hidden><span data-i18n="about.resume">Résumé (PDF)</span></a>
         </div>
 
         <div class="ledger">
@@ -173,6 +174,15 @@
             <div class="scorecard-holes" aria-hidden="true"></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Résumé downloads: dim. Files are listed in js/config.js. -->
+    <section class="downloads" id="downloads" data-tone="dim" hidden>
+      <div class="wrap">
+        <h2 class="h-quiet" data-i18n="dl.title">Résumé</h2>
+        <p class="downloads-lede" data-i18n="dl.lede">Two versions, one for each kind of role. Pick the one that fits.</p>
+        <ul class="dl-list" id="dlList"></ul>
       </div>
     </section>
 

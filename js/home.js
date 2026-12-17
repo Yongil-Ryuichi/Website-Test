@@ -236,11 +236,53 @@
     window.addEventListener('resize', measure);
   }
 
+  /* ---------- Résumé downloads (files listed in config.js) ---------- */
+  function fmtSize(n) {
+    if (!n) return '';
+    return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(1) + ' MB';
+  }
+  function renderDownloads() {
+    const section = $('#downloads');
+    const ul = $('#dlList');
+    if (!section || !ul) return;
+    section.hidden = !SK.downloads.length;
+    ul.innerHTML = '';
+    SK.downloads.forEach((d, i) => {
+      const href = SK.root + d.file;
+      const li = document.createElement('li');
+      li.className = 'dl-item';
+      li.innerHTML =
+        '<span class="dl-sheet"></span>' +
+        '<div class="dl-body"><h3 class="dl-name"></h3><p class="dl-note"></p></div>' +
+        '<p class="dl-meta"></p>' +
+        '<div class="dl-actions">' +
+          '<a class="btn btn-quiet" target="_blank" rel="noopener"></a>' +
+          '<a class="btn btn-loud"></a>' +
+        '</div>';
+      li.querySelector('.dl-sheet').textContent = 'R-' + String(i + 1).padStart(2, '0');
+      li.querySelector('.dl-name').textContent = SK.pick(d.title);
+      li.querySelector('.dl-note').textContent = SK.pick(d.note);
+      li.querySelector('.dl-meta').textContent = ['PDF', fmtSize(d.size), d.updated ? SK.t('dl.updated', { date: SK.formatMonth(d.updated) }) : '']
+        .filter(Boolean).join('  ·  ');
+      const [view, dl] = li.querySelectorAll('.dl-actions a');
+      view.href = href;
+      view.textContent = SK.t('dl.view');
+      view.setAttribute('aria-label', SK.t('dl.view') + ': ' + SK.pick(d.title));
+      dl.href = href;
+      dl.download = d.saveAs || '';
+      dl.textContent = SK.t('dl.download');
+      dl.setAttribute('aria-label', SK.t('dl.download') + ': ' + SK.pick(d.title));
+      ul.appendChild(li);
+    });
+  }
+  if (SK.downloadsReady) SK.downloadsReady.then(renderDownloads);
+
   /* ---------- Language changes ---------- */
   function renderAll() {
     paintHint();
     renderWork();
     renderNow();
+    renderDownloads();
     if (title) splitTitle();
   }
   renderAll();

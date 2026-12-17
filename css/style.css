@@ -666,6 +666,35 @@ html:is([lang='ja'], [lang='ko']) .work-name { font-size: clamp(var(--s-18), 1.8
    Now + Off the clock (quiet)
    ============================================================ */
 
+/* ---------- Résumé downloads ---------- */
+.downloads { padding-block: 0 clamp(6rem, 14vh, 10rem); color: var(--mist); }
+.downloads-lede { margin: -0.5rem 0 1.5rem; max-width: 40em; }
+.dl-list { border-top: 1px solid var(--line); }
+.dl-item {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.dl-sheet { font-size: var(--s-12); letter-spacing: 0.08em; color: var(--brass); font-variant-numeric: tabular-nums; }
+.dl-name { font-size: var(--s-24); font-weight: 500; color: var(--paper); line-height: 1.25; }
+.dl-note { margin-top: 0.3rem; font-size: var(--s-14); }
+.dl-meta { font-size: var(--s-12); white-space: pre; font-variant-numeric: tabular-nums; }
+.dl-actions { display: flex; gap: 0.6rem; }
+@media (hover: hover) { .dl-item:hover .dl-sheet { color: var(--paper); } }
+@media (max-width: 52rem) {
+  .dl-item { grid-template-columns: 3rem minmax(0, 1fr); row-gap: 0.9rem; }
+  .dl-meta, .dl-actions { grid-column: 2; }
+  .dl-meta { white-space: normal; }
+}
+@media (max-width: 40rem) {
+  .dl-item { grid-template-columns: 1fr; row-gap: 0.6rem; }
+  .dl-meta, .dl-actions { grid-column: 1; }
+  .dl-actions .btn { flex: 1 1 0; justify-content: center; }
+}
+
 .now { padding-block: clamp(6rem, 14vh, 10rem); color: var(--mist); }
 .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vw, 7rem); }
 .now-updated { font-size: var(--s-12); margin: -0.75rem 0 1.5rem; }

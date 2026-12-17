@@ -58,7 +58,7 @@ old text for up to 10 minutes.
 
 - **Gallery:** upload to `gallery/media/`. Start a filename with a project slug (`haven-gateway-01.jpg`) to also show it on that project's page. See `gallery/media/README.md`. The Gallery link is hidden from the top bar and Menu until you set `showGallery: true` in `js/config.js`.
 - **Headshot:** `assets/img/headshot.jpg`. Until then, a contour monogram stands in.
-- **Résumé:** `assets/resume.pdf`. The download button and menu entry appear once the file exists.
+- **Résumés:** listed under `downloads` in `js/config.js` (file path, title, note, date). Drop each PDF at its path in `assets/resumes/`. A file that isn't there stays hidden; once one exists, the Résumé section, its top-bar link, the About button and the menu entries appear.
 
 ## Custom domain
 

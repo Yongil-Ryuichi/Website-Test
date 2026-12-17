@@ -144,19 +144,21 @@
   paintRevised();
   SK.onLang(paintRevised);
 
-  /* ---------- Résumé: show the buttons only if the file exists ---------- */
-  SK.hasResume = false;
-  if (location.protocol.startsWith('http')) {
-    fetch(SK.root + 'assets/resume.pdf', { method: 'HEAD' })
-      .then((r) => {
-        const type = r.headers.get('content-type') || '';
-        if (r.ok && !type.includes('html')) {
-          SK.hasResume = true;
-          document.querySelectorAll('[data-resume]').forEach((el) => { el.hidden = false; });
-        }
-      })
-      .catch(() => {});
-  }
+  /* ---------- Downloads: list only the files that exist ---------- */
+  SK.downloads = [];
+  const probe = (d) => fetch(SK.root + d.file, { method: 'HEAD' })
+    .then((r) => {
+      const type = r.headers.get('content-type') || '';
+      if (!r.ok || type.includes('html')) return null;
+      return Object.assign({}, d, { size: Number(r.headers.get('content-length')) || 0 });
+    })
+    .catch(() => null);
+  SK.downloadsReady = (location.protocol.startsWith('http') ? Promise.all((cfg.downloads || []).map(probe)) : Promise.resolve([]))
+    .then((found) => {
+      SK.downloads = found.filter(Boolean);
+      if (SK.downloads.length) document.querySelectorAll('[data-downloads-link], [data-resume]').forEach((el) => { el.hidden = false; });
+      return SK.downloads;
+    });
 
   /* ---------- Command palette ---------- */
   const isHome = doc.dataset.page === 'home';
@@ -169,6 +171,7 @@
       { group: 'palette.go', key: 'pa.work', kw: 'work projects portfolio 実績', run: () => go(home('#work')) },
       { group: 'palette.go', key: 'pa.now', kw: 'now current sports golf soccer いま', run: () => go(home('#now')) },
       { group: 'palette.go', key: 'pa.contact', kw: 'contact email hire 連絡', run: () => go(home('#contact')) },
+      SK.downloads.length && { group: 'palette.go', key: 'pa.downloads', kw: 'resume cv pdf download downloads 履歴書 이력서', run: () => go(home('#downloads')) },
       cfg.showGallery && { group: 'palette.go', key: 'pa.gallery', kw: 'gallery photos video ギャラリー 写真', run: () => go(SK.root + 'gallery.html') }
     ];
     (SK.projects || []).forEach((p) => {
@@ -187,7 +190,14 @@
       );
     }
     if (cfg.linkedin) list.push({ group: 'palette.actions', key: 'pa.linkedin', kw: 'linkedin social profile', run: () => window.open(cfg.linkedin, '_blank', 'noopener') });
-    if (SK.hasResume) list.push({ group: 'palette.actions', key: 'pa.resume', kw: 'resume cv pdf download 履歴書', run: () => { location.href = SK.root + 'assets/resume.pdf'; } });
+    SK.downloads.forEach((d) => {
+      list.push({
+        group: 'palette.actions',
+        label: () => SK.t('pa.resume') + ': ' + SK.pick(d.title),
+        kw: 'resume cv pdf download 履歴書 이력서 ' + d.title.en,
+        run: () => { const a = document.createElement('a'); a.href = SK.root + d.file; a.download = d.saveAs || ''; document.body.appendChild(a); a.click(); a.remove(); }
+      });
+    });
     list.push(
       ...LANG_ACTIONS.filter((l) => l.code !== SK.lang).map((l) => ({ group: 'palette.actions', label: () => l.label, kw: l.kw, run: () => SK.setLang(l.code) })),
       { group: 'palette.actions', key: 'pa.top', kw: 'top scroll up 上部', run: () => window.scrollTo({ top: 0, behavior: SK.reduceMotion ? 'auto' : 'smooth' }) }

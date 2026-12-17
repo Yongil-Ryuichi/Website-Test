@@ -60,6 +60,7 @@ const page = (p) => `<!DOCTYPE html>
       <a href="../../index.html#about" data-i18n="nav.about">About</a>
       <a href="../../index.html#work" data-i18n="nav.work" aria-current="page">Work</a>
       <a href="../../index.html#now" data-i18n="nav.now">Now</a>
+      <a href="../../index.html#downloads" data-downloads-link hidden data-i18n="nav.downloads">Résumé</a>
       <a href="../../index.html#contact" data-i18n="nav.contact">Contact</a>
       <a href="../../gallery.html" data-gallery-link hidden data-i18n="nav.gallery">Gallery</a>
     </nav>
