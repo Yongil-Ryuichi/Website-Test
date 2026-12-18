@@ -22,6 +22,17 @@ SK.config = {
   // hidden; with none present, the section and its links hide too.
   downloads: [
     {
+      file: 'assets/resumes/samuel-kammerman-resume-investments.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-Investments.pdf',
+      updated: '2026-12',
+      title: { en: 'Investments', ja: '投資', ko: '투자' },
+      note: {
+        en: 'Acquisition underwriting, pro formas, market research and diligence.',
+        ja: '取得のアンダーライティング、プロフォーマ、市場調査、デューデリジェンス。',
+        ko: '매입 언더라이팅, 프로포마, 시장 조사, 실사.'
+      }
+    },
+    {
       file: 'assets/resumes/samuel-kammerman-resume-development.pdf',
       saveAs: 'Samuel-Kammerman-Resume-Development.pdf',
       updated: '2026-12',
@@ -30,6 +41,17 @@ SK.config = {
         en: 'Acquisitions, site diligence and owner-side delivery.',
         ja: '取得、用地のデューデリジェンス、オーナー側のプロジェクト推進。',
         ko: '매입, 부지 실사, 소유주 측 프로젝트 실행.'
+      }
+    },
+    {
+      file: 'assets/resumes/samuel-kammerman-resume-asset-management.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-Asset-Management.pdf',
+      updated: '2026-12',
+      title: { en: 'Asset Management', ja: 'アセットマネジメント', ko: '자산관리' },
+      note: {
+        en: 'Hotel performance, budgets, pacing and rent rolls.',
+        ja: 'ホテルの実績、予算、ペース分析、レントロール。',
+        ko: '호텔 실적, 예산, 페이스 분석, 렌트롤.'
       }
     },
     {
