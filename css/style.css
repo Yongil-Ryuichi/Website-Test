@@ -189,6 +189,7 @@ html { scrollbar-color: var(--slate) transparent; scrollbar-width: thin; }
   background: none;
   padding: 0.3rem 0.65rem;
   border-radius: 999px;
+  white-space: nowrap;
   color: var(--mist);
   cursor: pointer;
   transition: background-color 0.25s, color 0.25s;
@@ -205,6 +206,7 @@ html { scrollbar-color: var(--slate) transparent; scrollbar-width: thin; }
   border-radius: 999px;
   padding: 0.35rem 0.45rem 0.35rem 0.85rem;
   font-size: var(--s-12);
+  white-space: nowrap;
   color: var(--mist);
   cursor: pointer;
   transition: border-color 0.25s, color 0.25s;
@@ -225,6 +227,8 @@ html { scrollbar-color: var(--slate) transparent; scrollbar-width: thin; }
 }
 @media (max-width: 30rem) {
   .nav-mark span { display: none; }
+  .menu-btn kbd { display: none; }
+  .menu-btn { padding-right: 0.85rem; }
 }
 @media (pointer: coarse) {
   .menu-btn kbd { display: none; }

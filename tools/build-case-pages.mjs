@@ -133,7 +133,7 @@ const page = (p) => `<!DOCTYPE html>
   <footer class="footer">
     <dl class="titleblock footer-block">
       <div><dt data-i18n="footer.drawn">Drawn by</dt><dd>Samuel Kammerman</dd></div>
-      <div><dt data-i18n="footer.based">Based</dt><dd data-i18n="hero.basedVal">California and New York</dd></div>
+      <div><dt data-i18n="footer.based">Based</dt><dd data-i18n="hero.basedVal">Irvine, CA + New York, New York</dd></div>
       <div><dt data-i18n="footer.pt">Pacific</dt><dd class="tnum" data-clock="America/Los_Angeles">--:--</dd></div>
       <div><dt data-i18n="footer.et">Eastern</dt><dd class="tnum" data-clock="America/New_York">--:--</dd></div>
       <div><dt data-i18n="footer.revised">Revised</dt><dd data-revised></dd></div>
