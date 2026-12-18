@@ -392,7 +392,7 @@ SK.route = [
     years: '2000–2008',
     place: { en: 'Singapore', ja: 'シンガポール', ko: '싱가포르' },
     note: { en: 'Born here', ja: '誕生', ko: '출생' },
-    schools: ['Eis International Pre-School', 'Eton House', 'Singapore American School']
+    schools: ['EIS International Pre-School', 'EtonHouse', 'Singapore American School']
   },
   {
     years: '2008–2015',
@@ -431,6 +431,11 @@ SK.roots = [
     who: { en: 'Mom', ja: '母', ko: '어머니' },
     place: { en: 'Tokyo, Japan', ja: '東京', ko: '도쿄' },
     note: { en: 'Korean, with roots in Jeju', ja: '済州島にルーツを持つ韓国人', ko: '제주에 뿌리를 둔 한국인' }
+  },
+  {
+    who: { en: 'Brother', ja: '弟', ko: '남동생' },
+    place: { en: 'Columbia University', ja: 'コロンビア大学', ko: '컬럼비아 대학교' },
+    note: { en: 'Software engineer, three years younger', ja: 'ソフトウェアエンジニア、3歳下', ko: '소프트웨어 엔지니어, 세 살 아래' }
   }
 ];
 
