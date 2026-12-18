@@ -385,27 +385,32 @@ SK.now = [
   }
 ];
 
-/* About > Route: where I've lived, oldest first. `now: true` marks today. */
+/* About > Route: where I've lived, oldest first. `now: true` marks today.
+   `schools` are listed in order; a plain string reads the same in every language. */
 SK.route = [
   {
     years: '2000–2008',
     place: { en: 'Singapore', ja: 'シンガポール', ko: '싱가포르' },
-    note: { en: 'Born here', ja: '誕生', ko: '출생' }
+    note: { en: 'Born here', ja: '誕生', ko: '출생' },
+    schools: ['Eis International Pre-School', 'Eton House', 'Singapore American School']
   },
   {
     years: '2008–2015',
     place: { en: 'Seoul, Korea', ja: '韓国・ソウル', ko: '서울' },
-    note: { en: 'Grew up', ja: '少年時代', ko: '성장기' }
+    note: { en: 'Grew up', ja: '少年時代', ko: '성장기' },
+    schools: [{ en: 'Seoul Foreign School', ja: 'ソウル外国人学校', ko: '서울외국인학교' }]
   },
   {
     years: '2015–2019',
     place: { en: 'Irvine, CA', ja: 'アーバイン', ko: '어바인' },
-    note: { en: 'High school', ja: '高校', ko: '고등학교' }
+    note: { en: 'High school', ja: '高校', ko: '고등학교' },
+    schools: ['University High School']
   },
   {
     years: '2019–2024',
     place: { en: 'Riverside, CA', ja: 'リバーサイド', ko: '리버사이드' },
-    note: { en: 'UC Riverside, B.S. Business Administration', ja: 'カリフォルニア大学リバーサイド校 経営学士', ko: 'UC 리버사이드 경영학 학사' }
+    note: { en: 'College', ja: '大学', ko: '대학교' },
+    schools: [{ en: 'UC Riverside, B.S. Business Administration', ja: 'カリフォルニア大学リバーサイド校 経営学士', ko: 'UC 리버사이드 경영학 학사' }]
   },
   {
     years: { en: 'Today', ja: '現在', ko: '현재' },

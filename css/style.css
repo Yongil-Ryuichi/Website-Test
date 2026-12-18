@@ -560,6 +560,11 @@ html:is([lang='ja'], [lang='ko']) .about-lead { line-height: 1.85; }
 .route-stop.is-now .route-dot { background: var(--brass); box-shadow: 0 0 0 4px rgba(210, 174, 109, 0.14); }
 .route-place { color: var(--paper); font-size: var(--s-18); font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .route-note { margin-top: 0.35rem; font-size: var(--s-14); line-height: 1.45; }
+/* Schools at each stop, in order: one per line, an arrow marking each move. */
+.route-schools { margin-top: 0.45rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: var(--s-14); line-height: 1.4; color: var(--paper); }
+.route-schools li + li::before { content: '→ '; color: var(--brass-deep); }
+.route-schools { color: var(--paper); }
+
 /* The leg to the next stop: from just past this dot to just before the next one. */
 .route-stop::before {
   content: '';
@@ -612,13 +617,14 @@ html:is([lang='ja'], [lang='ko']) .about-lead { line-height: 1.85; }
   .route-stop {
     display: grid;
     grid-template-columns: 1.75rem minmax(0, 1fr);
-    grid-template-areas: 'dot years' 'dot place' 'dot note';
+    grid-template-areas: 'dot years' 'dot place' 'dot note' 'dot schools';
     padding: 0 0 1.6rem;
   }
   .route-dot { grid-area: dot; margin: 0.3rem 0 0; }
   .route-years { grid-area: years; }
   .route-place { grid-area: place; margin-top: 0.15rem; }
   .route-note { grid-area: note; }
+  .route-schools { grid-area: schools; }
   .route-stop::before {
     top: calc(0.3rem + var(--dot) + 6px);
     bottom: 6px;

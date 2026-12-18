@@ -290,6 +290,16 @@
       li.querySelector('.route-years').textContent = typeof stop.years === 'string' ? stop.years : SK.pick(stop.years);
       li.querySelector('.route-place').textContent = SK.pick(stop.place);
       li.querySelector('.route-note').textContent = SK.pick(stop.note);
+      if (stop.schools && stop.schools.length) {
+        const ol = document.createElement('ol');
+        ol.className = 'route-schools';
+        stop.schools.forEach((s) => {
+          const item = document.createElement('li');
+          item.textContent = typeof s === 'string' ? s : SK.pick(s);
+          ol.appendChild(item);
+        });
+        li.appendChild(ol);
+      }
       if (stop.now) li.setAttribute('aria-current', 'true');
       route.appendChild(li);
     });
