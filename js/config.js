@@ -22,14 +22,25 @@ SK.config = {
   // hidden; with none present, the section and its links hide too.
   downloads: [
     {
-      file: 'assets/resumes/samuel-kammerman-resume-investments-development.pdf',
-      saveAs: 'Samuel-Kammerman-Resume-Investments-Development.pdf',
-      updated: '2026-09',
-      title: { en: 'Investments and Development', ja: '投資・開発', ko: '투자 및 개발' },
+      file: 'assets/resumes/samuel-kammerman-resume-development.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-Development.pdf',
+      updated: '2026-12',
+      title: { en: 'Development', ja: '開発', ko: '개발' },
       note: {
-        en: 'Acquisitions, underwriting, asset management and development.',
-        ja: '取得、アンダーライティング、アセットマネジメント、開発。',
-        ko: '매입, 언더라이팅, 자산관리, 개발.'
+        en: 'Acquisitions, site diligence and owner-side delivery.',
+        ja: '取得、用地のデューデリジェンス、オーナー側のプロジェクト推進。',
+        ko: '매입, 부지 실사, 소유주 측 프로젝트 실행.'
+      }
+    },
+    {
+      file: 'assets/resumes/samuel-kammerman-resume-credit-financing.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-Credit-Financing.pdf',
+      updated: '2026-12',
+      title: { en: 'Credit and Financing', ja: 'クレジット・ファイナンス', ko: '크레딧 및 금융' },
+      note: {
+        en: 'Underwriting, pro formas, rent rolls and loan-request support.',
+        ja: 'アンダーライティング、プロフォーマ、レントロール、融資申請のサポート。',
+        ko: '언더라이팅, 프로포마, 렌트롤, 대출 신청 지원.'
       }
     },
     {
@@ -41,6 +52,28 @@ SK.config = {
         en: 'Owner-side project delivery, diligence and contractor coordination.',
         ja: 'オーナー側のプロジェクト推進、デューデリジェンス、施工業者の調整。',
         ko: '소유주 측 프로젝트 실행, 실사, 시공사 조율.'
+      }
+    },
+    {
+      file: 'assets/resumes/samuel-kammerman-resume-ai-business-systems.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-AI-Business-Systems.pdf',
+      updated: '2026-12',
+      title: { en: 'AI and Business Systems', ja: 'AI・業務システム', ko: 'AI 및 비즈니스 시스템' },
+      note: {
+        en: 'Reporting agents, workflow design and hotel analytics.',
+        ja: 'レポーティング・エージェント、ワークフロー設計、ホテル分析。',
+        ko: '리포팅 에이전트, 워크플로 설계, 호텔 분석.'
+      }
+    },
+    {
+      file: 'assets/resumes/samuel-kammerman-resume-proptech-sales.pdf',
+      saveAs: 'Samuel-Kammerman-Resume-PropTech-Sales.pdf',
+      updated: '2026-12',
+      title: { en: 'PropTech Sales', ja: 'プロップテック営業', ko: '프롭테크 세일즈' },
+      note: {
+        en: 'A property owner’s view, brought to real estate technology sales.',
+        ja: '不動産オーナー側の視点を、不動産テックの営業に。',
+        ko: '부동산 소유주의 시각을 프롭테크 세일즈로.'
       }
     }
   ]
