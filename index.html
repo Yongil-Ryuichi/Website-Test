@@ -15,15 +15,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Noto+Sans+KR:wght@300..800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=c99a5629">
+  <link rel="stylesheet" href="css/style.css?v=cb32e37a">
   <script>(function(){var d=document.documentElement,l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('sk-lang')}catch(e){}if(!l){l=(navigator.language||'').slice(0,2).toLowerCase();}if(l!=='ja'&&l!=='ko')l='en';if(l!=='en'){d.lang=l;d.classList.add('i18n-pending');setTimeout(function(){d.classList.remove('i18n-pending')},1500)}d.classList.add('js');setTimeout(function(){document.body&&document.body.classList.add('is-loaded')},2500)})();</script>
   <script defer src="js/config.js?v=e9a31a05"></script>
-  <script defer src="js/i18n.js?v=8a79c741"></script>
-  <script defer src="js/data.js?v=0ccde1a7"></script>
+  <script defer src="js/i18n.js?v=6f9c908a"></script>
+  <script defer src="js/data.js?v=2fd49130"></script>
   <script defer src="js/plans.js?v=3d67ceef"></script>
   <script defer src="js/app.js?v=75c5d9c3"></script>
   <script defer src="js/topo.js?v=9fec7315"></script>
-  <script defer src="js/home.js?v=81602368"></script>
+  <script defer src="js/home.js?v=322bff49"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -117,6 +117,17 @@
               <tr><th scope="row">325</th><td data-i18n="about.n5">Hotel rooms across three branded hotels in my analysis and reporting</td></tr>
             </tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- Route: where I've lived. Stops live in js/data.js (SK.route). -->
+      <div class="wrap route-wrap">
+        <h3 class="h-quiet" data-i18n="route.title">Route</h3>
+        <p class="route-lede" data-i18n="route.lede">Born in Singapore, raised in Seoul, finished school in California.</p>
+        <ol class="route" id="route" data-i18n-attr="aria-label:route.title" aria-label="Route"></ol>
+        <div class="roots">
+          <h4 class="roots-title" data-i18n="route.family">Family</h4>
+          <dl class="roots-list" id="roots"></dl>
         </div>
       </div>
     </section>

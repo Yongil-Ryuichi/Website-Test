@@ -385,6 +385,50 @@ SK.now = [
   }
 ];
 
+/* About > Route: where I've lived, oldest first. `now: true` marks today. */
+SK.route = [
+  {
+    years: '2000–2008',
+    place: { en: 'Singapore', ja: 'シンガポール', ko: '싱가포르' },
+    note: { en: 'Born here', ja: '誕生', ko: '출생' }
+  },
+  {
+    years: '2008–2015',
+    place: { en: 'Seoul, Korea', ja: '韓国・ソウル', ko: '서울' },
+    note: { en: 'Grew up', ja: '少年時代', ko: '성장기' }
+  },
+  {
+    years: '2015–2019',
+    place: { en: 'Irvine, CA', ja: 'アーバイン', ko: '어바인' },
+    note: { en: 'High school', ja: '高校', ko: '고등학교' }
+  },
+  {
+    years: '2019–2024',
+    place: { en: 'Riverside, CA', ja: 'リバーサイド', ko: '리버사이드' },
+    note: { en: 'UC Riverside, B.S. Business Administration', ja: 'カリフォルニア大学リバーサイド校 経営学士', ko: 'UC 리버사이드 경영학 학사' }
+  },
+  {
+    years: { en: 'Today', ja: '現在', ko: '현재' },
+    place: { en: 'Irvine,\u00a0CA + New\u00a0York,\u00a0New\u00a0York', ja: 'アーバイン + ニューヨーク', ko: '어바인 + 뉴욕' },
+    note: { en: 'Real estate investment and development', ja: '不動産の投資と開発', ko: '부동산 투자 및 개발' },
+    now: true
+  }
+];
+
+/* About > Route: family, shown under the route. */
+SK.roots = [
+  {
+    who: { en: 'Dad', ja: '父', ko: '아버지' },
+    place: { en: 'Baltimore, Maryland', ja: 'メリーランド州ボルチモア', ko: '메릴랜드주 볼티모어' },
+    note: { en: 'Austrian and Czechoslovak roots', ja: 'オーストリア・チェコスロバキア系', ko: '오스트리아·체코슬로바키아계' }
+  },
+  {
+    who: { en: 'Mom', ja: '母', ko: '어머니' },
+    place: { en: 'Tokyo, Japan', ja: '東京', ko: '도쿄' },
+    note: { en: 'Korean, with roots in Jeju', ja: '済州島にルーツを持つ韓国人', ko: '제주에 뿌리를 둔 한국인' }
+  }
+];
+
 /* "Off the clock": ranked, first = favorite. */
 SK.sports = [
   { name: { en: 'Soccer', ja: 'サッカー', ko: '축구' }, note: { en: 'The first love. Still above everything else.', ja: '最初に好きになったもの。今でも何より特別。', ko: '첫사랑. 지금도 무엇보다 특별합니다.' } },

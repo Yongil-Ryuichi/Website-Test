@@ -277,8 +277,49 @@
   }
   if (SK.downloadsReady) SK.downloadsReady.then(renderDownloads);
 
+  /* ---------- Route: where I've lived ---------- */
+  const route = $('#route');
+  function renderRoute() {
+    if (!route || !SK.route) return;
+    route.innerHTML = '';
+    SK.route.forEach((stop, i) => {
+      const li = document.createElement('li');
+      li.className = 'route-stop' + (stop.now ? ' is-now' : '');
+      li.style.setProperty('--i', i);
+      li.innerHTML = '<span class="route-years"></span><span class="route-dot" aria-hidden="true"></span><span class="route-place"></span><span class="route-note"></span>';
+      li.querySelector('.route-years').textContent = typeof stop.years === 'string' ? stop.years : SK.pick(stop.years);
+      li.querySelector('.route-place').textContent = SK.pick(stop.place);
+      li.querySelector('.route-note').textContent = SK.pick(stop.note);
+      if (stop.now) li.setAttribute('aria-current', 'true');
+      route.appendChild(li);
+    });
+
+    const roots = $('#roots');
+    if (!roots || !SK.roots) return;
+    roots.innerHTML = '';
+    SK.roots.forEach((r) => {
+      const row = document.createElement('div');
+      row.innerHTML = '<dt></dt><dd><span class="roots-place"></span><span class="roots-note"></span></dd>';
+      row.querySelector('dt').textContent = SK.pick(r.who);
+      row.querySelector('.roots-place').textContent = SK.pick(r.place);
+      row.querySelector('.roots-note').textContent = SK.pick(r.note);
+      roots.appendChild(row);
+    });
+  }
+  /* Trace the route in, stop by stop, the first time it scrolls into view. */
+  if (route && !SK.reduceMotion && 'IntersectionObserver' in window) {
+    route.classList.add('will-draw');
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      route.classList.add('is-drawn');
+    }, { threshold: 0.4 });
+    io.observe(route);
+  }
+
   /* ---------- Language changes ---------- */
   function renderAll() {
+    renderRoute();
     paintHint();
     renderWork();
     renderNow();
