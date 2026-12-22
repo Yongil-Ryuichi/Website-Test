@@ -164,9 +164,9 @@ SK.projects = [
     type: { en: 'Hospitality asset management', ja: 'ホテル・アセットマネジメント', ko: '호텔 자산관리' },
     role: { en: 'Ownership-side analysis and AI-assisted reporting', ja: 'オーナー側の分析とAIを使ったレポーティング', ko: '소유주 측 분석 및 AI 기반 리포팅' },
     summary: {
-      en: 'Ownership-side analysis for three branded hotels, plus the AI-assisted workflows on n8n, Python and LLM APIs that keep daily performance, pricing and competitor reporting running without anyone rebuilding spreadsheets.',
-      ja: 'ブランドホテル3軒のオーナー側分析と、n8n、Python、LLM APIで組んだAIワークフロー。日々の実績、価格、競合のレポートが、誰かが毎回スプレッドシートを作り直さなくても回るようにしています。',
-      ko: '브랜드 호텔 3곳의 소유주 측 분석과, n8n, Python, LLM API로 만든 AI 워크플로입니다. 매일의 실적, 가격, 경쟁사 리포트가 누가 매번 스프레드시트를 새로 만들지 않아도 돌아가게 했습니다.'
+      en: 'Ownership-side analysis for three branded hotels, plus the AI workflows built with Claude and ChatGPT that keep daily performance, pricing and competitor reporting running without anyone rebuilding spreadsheets.',
+      ja: 'ブランドホテル3軒のオーナー側分析と、ClaudeとChatGPTで組んだAIワークフロー。日々の実績、価格、競合のレポートが、誰かが毎回スプレッドシートを作り直さなくても回るようにしています。',
+      ko: '브랜드 호텔 3곳의 소유주 측 분석과, Claude와 ChatGPT로 만든 AI 워크플로입니다. 매일의 실적, 가격, 경쟁사 리포트가 누가 매번 스프레드시트를 새로 만들지 않아도 돌아가게 했습니다.'
     },
     did: {
       en: [
@@ -197,33 +197,36 @@ SK.projects = [
     location: { en: 'Hacienda Heights, CA', ja: 'カリフォルニア州ハシエンダハイツ', ko: '캘리포니아주 해시엔다 하이츠' },
     size: { en: '36,045 SF', ja: '36,045平方フィート', ko: '36,045평방피트' },
     type: { en: 'Office, value-add', ja: 'オフィス・バリューアッド', ko: '오피스, 밸류애드' },
-    role: { en: 'Trade procurement and bid leveling', ja: '工事の発注と見積比較', ko: '공종 발주 및 입찰 비교' },
+    role: { en: 'Underwriting, procurement and 3D modeling', ja: 'アンダーライティング、発注、3Dモデリング', ko: '언더라이팅, 발주, 3D 모델링' },
     summary: {
-      en: 'Trade procurement for an office renovation: writing the RFPs, leveling the bids, and catching scope gaps before anything was signed. Documented on site in OpenSpace 360°.',
-      ja: 'オフィス改修の工事発注。RFPを書き、見積を横並びで比較し、契約前にスコープの抜けを見つけるまで。現場はOpenSpace 360°で記録しました。',
-      ko: '오피스 리노베이션의 공종 발주입니다. RFP를 쓰고, 견적을 나란히 비교하고, 계약 전에 범위 누락을 잡아냈습니다. 현장은 OpenSpace 360°로 기록했습니다.'
+      en: 'Owner-side work on an office renovation, from helping underwrite the project to chasing every bid, working on a state-of-the-art access control system, and modeling the entire building in Blender.',
+      ja: 'オフィス改修でのオーナー側の仕事。プロジェクトのアンダーライティングの補佐から、すべての見積の取りまとめ、最新の入退室管理システム、そしてBlenderでの建物全体の3Dモデル化まで。',
+      ko: '오피스 리노베이션의 소유주 측 업무입니다. 프로젝트 언더라이팅 지원부터 모든 견적 확보, 최신 출입 통제 시스템 작업, 그리고 Blender로 건물 전체를 3D 모델링하는 일까지 맡았습니다.'
     },
     did: {
       en: [
-        'Prepared and coordinated trade RFPs, including a roofing scope covering drawing references, demolition and material alternatives, HVAC pads, testing and safety.',
-        'Compiled a four-vendor window comparison, flagging manufacturer price escalation and lead times.',
-        'Caught a proposal that covered 64 windows when the job needed 117, and kept after it until a corrected bid arrived.',
+        'Helped underwrite the project.',
+        'Wrote the trade RFPs and chased bids until every scope was priced, including a roofing scope covering drawing references, demolition and material alternatives, HVAC pads, testing and safety.',
+        'Worked on a state-of-the-art access control system for the building.',
+        'Modeled the entire office building in 3D in Blender.',
         'Documented the job site in OpenSpace 360°.'
       ],
       ja: [
-        '工種ごとのRFPを作成・調整。屋根工事では図面参照、解体と材料の代替案、空調機の基礎、試験、安全まで範囲に含めました。',
-        '窓工事で4社の見積比較表を作成し、メーカーの値上がりリスクと納期を明示。',
-        '必要な117枚に対して64枚しか含まない見積を見つけ、修正版が届くまで追いかけました。',
+        'プロジェクトのアンダーライティングを補佐。',
+        '工種ごとのRFPを作成し、すべての範囲に価格が入るまで見積を追いかけました。屋根工事では図面参照、解体と材料の代替案、空調機の基礎、試験、安全まで範囲に含めています。',
+        '建物の最新の入退室管理システムに携わりました。',
+        'オフィスビル全体をBlenderで3Dモデル化。',
         '現場をOpenSpace 360°で記録。'
       ],
       ko: [
-        '공종별 RFP를 작성하고 조율했습니다. 지붕 공사는 도면 참조, 철거와 자재 대안, 공조 설비 기초, 시험, 안전까지 범위에 넣었습니다.',
-        '창호 공사 4개 업체 비교표를 만들고, 제조사 가격 인상 위험과 납기를 짚었습니다.',
-        '필요한 117개 대신 64개만 담긴 견적을 찾아내고, 수정본이 올 때까지 끝까지 챙겼습니다.',
+        '프로젝트 언더라이팅을 지원했습니다.',
+        '공종별 RFP를 작성하고 모든 범위에 가격이 나올 때까지 견적을 챙겼습니다. 지붕 공사는 도면 참조, 철거와 자재 대안, 공조 설비 기초, 시험, 안전까지 범위에 넣었습니다.',
+        '건물의 최신 출입 통제 시스템 작업에 참여했습니다.',
+        '오피스 건물 전체를 Blender로 3D 모델링했습니다.',
         '현장을 OpenSpace 360°로 기록했습니다.'
       ]
     },
-    stat: { value: '117', label: { en: 'Windows in the corrected scope (the bid had 64)', ja: '修正後の窓の数(見積は64枚)', ko: '수정된 범위의 창호 수(견적은 64개)' } }
+    stat: { value: '36,045', label: { en: 'Square feet modeled in 3D, in Blender', ja: 'Blenderで3Dモデル化した面積(平方フィート)', ko: 'Blender로 3D 모델링한 면적(평방피트)' } }
   },
   {
     slug: 'ev-charging',

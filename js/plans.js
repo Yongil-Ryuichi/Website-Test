@@ -77,13 +77,14 @@
       hotels.forEach((y, i) => { s += R(28, y, 92, 48) + T(74, y + 29, `Hotel ${i + 1}`); });
       s += T(74, 50, '325 rooms', 'tx tx-sm');
       hotels.forEach((y) => { s += P(`M120 ${y + 24} C 155 ${y + 24}, 150 176, 186 176`, 'sl'); });
-      s += R(186, 136, 96, 80) + T(234, 174, 'n8n', 'tx tx-lg') + T(234, 196, 'Python', 'tx tx-sm');
+      s += R(186, 136, 96, 80) + T(234, 174, 'Claude', 'tx tx-lg') + T(234, 196, 'ChatGPT', 'tx tx-sm');
       const agents = [96, 176, 256];
-      agents.forEach((y) => {
-        s += P(`M282 176 C 300 176, 296 ${y}, 316 ${y}`, 'sl') + C(338, y, 22) + T(338, y + 4, 'LLM', 'tx tx-sm');
+      const jobs = ['Pickup', 'Rates', 'Comps'];
+      agents.forEach((y, i) => {
+        s += P(`M282 176 C 300 176, 296 ${y}, 316 ${y}`, 'sl') + C(338, y, 22) + T(338, y + 4, jobs[i], 'tx tx-sm');
         s += P(`M360 ${y} C 376 ${y}, 372 176, 388 176`, 'sl');
       });
-      s += T(338, 62, 'Checks', 'tx tx-sm');
+      s += T(338, 62, 'Agents', 'tx tx-sm');
       s += R(388, 116, 72, 120) + L(396, 226, 452, 226, 'sl');
       [[398, 30], [412, 52], [426, 40], [440, 70]].forEach(([x, h]) => { s += R(x, 226 - h, 8, h); });
       s += T(424, 108, 'Dashboards', 'tx tx-sm');
@@ -91,14 +92,31 @@
     },
 
     'rincon': () => {
-      let s = '';
-      s += R(36, 36, 128, 64) + T(100, 73, 'Hotel');
-      s += P('M184 36 H268 V124 H232 V84 H184 Z') + T(226, 64, 'Hotel');
-      s += R(300, 36, 144, 72) + T(372, 77, 'Medical office');
-      [150, 204].forEach((y) => { s += L(36, y, 444, y, 'sl') + join(range(36, 444, 12), (x) => L(x, y - 12, x, y + 12, 'sl')); });
-      s += R(36, 248, 408, 56) + join([104, 172, 240, 308, 376], (x) => L(x, 248, x, 304));
-      s += T(240, 328, 'Multi-tenant retail', 'tx tx-sm');
-      s += T(444, 238, '2 hotels, 235 rooms', 'tx tx-sm', 'end');
+      // Traced from the site plan: two hotels, office over medical office,
+      // daycare with play area, retail and pads on Pomona Rincon Road.
+      const rot = (x, y, a, t) => `<text class="tx tx-sm" x="${x}" y="${y}" text-anchor="middle" transform="rotate(${a} ${x} ${y - 3})">${t}</text>`;
+      let s = P('M352 14 L474 186', 'sl') + P('M362 8 L478 168', 'sl');
+      s += P('M37 306 L48 242 L114 181 L194 41 L349 34 L391 100 L443 174 L464 286 L434 306 Z', 'sl dash');
+      s += P('M8 318 Q240 308 472 314', 'sl') + P('M8 340 Q240 330 472 336', 'sl');
+      s += T(240, 330, 'Pomona Rincon Road', 'tx tx-sm');
+      s += join(range(196, 344, 8), (x) => L(x, 73, x, 83, 'sl'));
+      s += join(range(94, 206, 8), (y) => L(196, y, 206, y, 'sl'));
+      [276, 300, 322].forEach((cx) => { s += join(range(92, 204, 8), (y) => L(cx - 5, y, cx + 5, y, 'sl')); });
+      s += join(range(196, 330, 8), (x) => L(x, 209, x, 219, 'sl'));
+      [229, 253].forEach((y) => { s += join(range(130, 196, 8), (x) => L(x, y, x, y + 10, 'sl')); });
+      s += L(262, 306, 262, 222, 'sl') + L(284, 306, 284, 222, 'sl');
+      s += R(213, 42, 108, 24) + T(267, 58, 'Hotel');
+      s += R(212, 116, 46, 42) + T(235, 141, 'Office', 'tx tx-sm');
+      s += R(212, 164, 46, 32) + T(235, 184, 'Medical', 'tx tx-sm');
+      s += P('M148 121 L162 121 L162 166 L123 166 Z', 'sl dash') + T(148, 158, 'Play', 'tx tx-sm');
+      s += R(162, 128, 26, 64) + rot(175, 163, -90, 'Daycare');
+      s += R(120, 166, 42, 26) + T(141, 183, 'Retail', 'tx tx-sm');
+      s += R(76, 222, 46, 62, 'pl', 14) + T(99, 257, 'Retail', 'tx tx-sm');
+      s += R(213, 230, 42, 36) + T(234, 252, 'Pad', 'tx tx-sm');
+      s += R(292, 248, 42, 36) + T(313, 270, 'Pad', 'tx tx-sm');
+      s += P('M336 140 L360 131 L398 232 L374 242 Z') + rot(367, 190, 69, 'Hotel');
+      s += P('M408 170 L440 176 L452 250 L412 256 Z', 'sl dash') + T(430, 217, 'Basin', 'tx tx-sm');
+      s += T(464, 355, '2 hotels, 235 rooms', 'tx tx-sm', 'end');
       return s;
     },
 
@@ -139,16 +157,30 @@
     },
 
     'hacienda-heights': () => {
-      let s = R(40, 40, 400, 260);
-      range(40, 440, 50).forEach((x) => [40, 105, 170, 235, 300].forEach((y) => { s += `<circle class="pt" cx="${x}" cy="${y}" r="2.4"/>`; }));
-      s += R(210, 140, 60, 60) + L(210, 140, 270, 200) + L(270, 140, 210, 200);
-      s += L(40, 150, 210, 150) + L(270, 150, 440, 150) + L(40, 190, 210, 190) + L(270, 190, 440, 190);
-      [125, 210, 300, 370].forEach((x) => { s += L(x, 40, x, 140); });
-      [110, 190, 290, 370].forEach((x) => { s += L(x, 200, x, 300); });
-      [70, 150, 235, 320, 395].forEach((x) => { s += P(`M${x} 150 v-16 a16 16 0 0 1 16 16`, 'sl'); });
-      [60, 140, 220, 320, 400].forEach((x) => { s += P(`M${x} 190 v16 a16 16 0 0 0 16 -16`, 'sl'); });
-      s += T(82, 100, 'Unit', 'tx tx-sm') + T(167, 100, 'Unit', 'tx tx-sm') + T(335, 100, 'Unit', 'tx tx-sm') + T(240, 260, 'Unit', 'tx tx-sm');
-      s += T(440, 326, '36,045 SF', 'tx', 'end') + T(40, 326, 'Office renovation, trade bids', 'tx tx-sm', 'start');
+      // Traced from the 1st-floor plan: west wing of suites on a corridor,
+      // north block (115/110), core with restrooms, stair and elevators,
+      // south suites running to the east end, new stair #2 on the west.
+      let s = P('M40 120 H195 V20 H364 V155 H460 V310 H40 Z', 'sl dash');
+      s += P('M50 130 H203 V30 H356 V165 H450 V300 H50 Z');
+      s += L(50, 136, 203, 136, 'sl dash') + L(50, 294, 240, 294, 'sl dash');
+      s += L(50, 201, 240, 201, 'sl') + L(50, 221, 203, 221, 'sl');
+      s += L(100, 130, 100, 201) + L(138, 130, 138, 201) + L(203, 130, 203, 221);
+      [88, 126, 164, 203].forEach((x) => { s += L(x, 221, x, 300); });
+      s += L(203, 221, 240, 221) + L(240, 170, 240, 300) + L(283, 170, 283, 300) + L(356, 165, 356, 300);
+      s += L(240, 170, 356, 170) + L(356, 204, 450, 204);
+      s += L(240, 130, 356, 130) + L(283, 30, 283, 130);
+      s += R(208, 138, 28, 28, 'sl') + R(208, 170, 28, 26, 'sl');
+      s += R(322, 136, 30, 22, 'sl') + join(range(326, 348, 4), (x) => L(x, 136, x, 158, 'sl'));
+      s += R(298, 150, 10, 12, 'sl') + R(310, 150, 10, 12, 'sl');
+      s += R(30, 156, 20, 44) + join(range(161, 196, 5), (y) => L(30, y, 50, y, 'sl'));
+      [70, 110, 150].forEach((x) => { s += P(`M${x} 201 v-10 a10 10 0 0 1 10 10`, 'sl'); });
+      [60, 98, 136, 174, 212].forEach((x) => { s += P(`M${x} 221 v10 a10 10 0 0 0 10 -10`, 'sl'); });
+      [[75, 170, '155'], [119, 170, '135'], [170, 170, '125'], [243, 84, '115'], [320, 84, '110'],
+       [69, 266, '170'], [107, 266, '165'], [145, 266, '160'], [184, 266, '150'], [221, 266, '130'],
+       [262, 240, '120'], [320, 240, '108'], [403, 255, '105'], [403, 188, '100']]
+        .forEach(([x, y, n]) => { s += T(x, y, n, 'tx tx-sm'); });
+      s += T(145, 214, 'Corridor', 'tx tx-sm');
+      s += T(450, 330, '36,045 SF', 'tx', 'end') + T(40, 330, 'Office renovation, 1st floor', 'tx tx-sm', 'start');
       return s;
     },
 

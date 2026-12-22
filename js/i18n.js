@@ -39,7 +39,7 @@ SK.dict = {
 
     'about.title': 'About',
     'about.p1': "Since 2022 I've worked on the ownership side of a $500M+ multi-asset portfolio across California and New York. I prepare underwriting and investment materials, run diligence and feasibility on office, land, hotel and sports projects, coordinate trades and contractors through construction, and build the AI-assisted workflows behind our hotel reporting.",
-    'about.p2': "Most of the job is turning incomplete information into a decision someone can stand behind: a cancellation study that holds the cohort fixed, a window bid that covered 64 of 117 openings, a utilization ratio that was counting the wrong thing.",
+    'about.p2': "Most of the job is turning incomplete information into a decision someone can stand behind: a cancellation study that holds the cohort fixed, a utilization ratio that was counting the wrong thing, a bid package that wasn't done until every trade was priced.",
     'about.edu': 'Education',
     'about.eduVal': "B.S. Business Administration (Information Systems), UC Riverside",
     'about.lang': 'Languages',
@@ -167,7 +167,7 @@ SK.dict = {
 
     'about.title': '経歴',
     'about.p1': "2022年から、カリフォルニアとニューヨークにまたがる運用資産5億ドル超のマルチアセット・ポートフォリオで、オーナー側の仕事をしています。アンダーライティングと投資資料の作成、オフィス、土地、ホテル、スポーツ施設のデューデリジェンスと事業性調査、工事中の業者調整、そしてホテルのレポーティングを支えるAIワークフローの構築まで。",
-    'about.p2': "仕事の大半は、不完全な情報を、誰かが責任を持てる判断に変えることです。コホートを固定したキャンセル分析、117枚中64枚しか含まない窓の見積、間違ったものを数えていた稼働指標。",
+    'about.p2': "仕事の大半は、不完全な情報を、誰かが責任を持てる判断に変えることです。コホートを固定したキャンセル分析、間違ったものを数えていた稼働指標、すべての工種に価格が入るまで終わらなかった見積。",
     'about.edu': '学歴',
     'about.eduVal': "カリフォルニア大学リバーサイド校 経営学士(情報システム専攻)",
     'about.lang': '言語',
@@ -294,7 +294,7 @@ SK.dict = {
 
     'about.title': '소개',
     'about.p1': "2022년부터 캘리포니아와 뉴욕에 걸친 운용자산 5억 달러 이상의 멀티에셋 포트폴리오에서 소유주 측 업무를 해 왔습니다. 언더라이팅과 투자 자료 작성, 오피스·토지·호텔·스포츠 시설의 실사와 사업성 검토, 공사 중 업체 조율, 그리고 호텔 리포팅을 받치는 AI 워크플로 구축까지 맡고 있습니다.",
-    'about.p2': "일의 대부분은 불완전한 정보를 누군가 책임질 수 있는 결정으로 바꾸는 것입니다. 코호트를 고정한 취소 분석, 117개 중 64개만 담긴 창호 견적, 엉뚱한 것을 세고 있던 가동 지표처럼요.",
+    'about.p2': "일의 대부분은 불완전한 정보를 누군가 책임질 수 있는 결정으로 바꾸는 것입니다. 코호트를 고정한 취소 분석, 엉뚱한 것을 세고 있던 가동 지표, 모든 공종에 가격이 나올 때까지 끝나지 않은 견적처럼요.",
     'about.edu': '학력',
     'about.eduVal': "UC 리버사이드 경영학 학사(정보시스템 전공)",
     'about.lang': '언어',
