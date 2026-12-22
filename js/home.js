@@ -246,8 +246,19 @@
     const ul = $('#dlList');
     if (!section || !ul) return;
     section.hidden = !SK.downloads.length;
+    // One résumé up front (the one marked featured, else the first);
+    // every other version sits in the dropdown underneath.
+    const main = SK.downloads.find((d) => d.featured) || SK.downloads[0];
+    const rest = SK.downloads.filter((d) => d !== main);
+    const more = $('#dlMore');
+    const moreList = $('#dlMoreList');
     ul.innerHTML = '';
-    SK.downloads.forEach((d, i) => {
+    if (moreList) moreList.innerHTML = '';
+    if (more) {
+      more.hidden = !rest.length;
+      $('#dlMoreLabel').textContent = SK.t('dl.more', { n: rest.length });
+    }
+    [main, ...rest].filter(Boolean).forEach((d, i) => {
       const href = SK.root + d.file;
       const li = document.createElement('li');
       li.className = 'dl-item';
@@ -272,7 +283,7 @@
       dl.download = d.saveAs || '';
       dl.textContent = SK.t('dl.download');
       dl.setAttribute('aria-label', SK.t('dl.download') + ': ' + SK.pick(d.title));
-      ul.appendChild(li);
+      (i === 0 || !moreList ? ul : moreList).appendChild(li);
     });
   }
   if (SK.downloadsReady) SK.downloadsReady.then(renderDownloads);

@@ -36,6 +36,7 @@ SK.config = {
       file: 'assets/resumes/samuel-kammerman-resume-development.pdf',
       saveAs: 'Samuel-Kammerman-Resume-Development.pdf',
       updated: '2026-12',
+      featured: true, // shown on its own; the rest sit in the dropdown
       title: { en: 'Development', ja: '開発', ko: '개발' },
       note: {
         en: 'Acquisitions, site diligence and owner-side delivery.',

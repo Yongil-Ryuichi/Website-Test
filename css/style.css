@@ -795,6 +795,22 @@ html:is([lang='ja'], [lang='ko']) .work-name { font-size: clamp(var(--s-18), 1.8
 .dl-meta { font-size: var(--s-12); white-space: pre; font-variant-numeric: tabular-nums; }
 .dl-actions { display: flex; gap: 0.6rem; }
 @media (hover: hover) { .dl-item:hover .dl-sheet { color: var(--paper); } }
+#dlList .dl-name { font-size: var(--s-36); }
+.dl-more-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--line);
+  color: var(--paper); font-size: var(--s-14); letter-spacing: 0.04em;
+  cursor: pointer; list-style: none; user-select: none;
+}
+.dl-more-toggle::-webkit-details-marker { display: none; }
+.dl-more-toggle:hover, .dl-more-toggle:focus-visible { color: var(--brass); }
+.dl-more-chev { width: 1rem; height: 1rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
+.dl-more[open] .dl-more-chev { transform: rotate(180deg); }
+.dl-list-more { border-top: 0; }
+.dl-more[open] .dl-list-more { animation: dl-open 0.3s ease both; }
+@keyframes dl-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dl-more[open] .dl-list-more { animation: none; } .dl-more-chev { transition: none; } }
+@media (max-width: 40rem) { #dlList .dl-name { font-size: var(--s-24); } }
 @media (max-width: 52rem) {
   .dl-item { grid-template-columns: 3rem minmax(0, 1fr); row-gap: 0.9rem; }
   .dl-meta, .dl-actions { grid-column: 2; }
