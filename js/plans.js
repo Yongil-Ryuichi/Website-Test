@@ -159,22 +159,18 @@
     },
 
     'hacienda-heights': () => {
-      // Simplified 1st floor: west wing of suites on a corridor, north
-      // block, restroom core, lobby with stair and elevators, east suites.
-      // Every interior wall runs wall to wall, so no room is left open.
-      let s = P('M40 130 H200 V30 H360 V170 H440 V300 H40 Z');
-      s += L(40, 200, 200, 200) + L(40, 220, 240, 220);
+      // Simplified 1st floor: one continuous corridor (shaded) runs from
+      // the west wing, past the core, along the north block and down to the
+      // east suites, so every room opens onto it. Every
+      // wall closes on another wall.
+      let s = P('M40 200 H200 V130 H360 V300 H340 V150 H220 V220 H40 Z', 'hall');
+      s += P('M40 130 H200 V30 H360 V170 H440 V300 H40 Z');
+      s += L(40, 200, 200, 200) + L(200, 130, 200, 200) + L(40, 220, 220, 220) + L(220, 150, 220, 300);
+      s += L(200, 130, 360, 130) + L(220, 150, 360, 150) + L(280, 30, 280, 130);
       s += L(93, 130, 93, 200) + L(147, 130, 147, 200);
-      [80, 120, 160, 200].forEach((x) => { s += L(x, 220, x, 300); });
-      s += L(200, 130, 200, 200) + L(200, 165, 240, 165) + L(240, 130, 240, 300);
-      s += L(200, 130, 360, 130) + L(280, 30, 280, 130);
-      s += L(240, 170, 360, 170) + L(300, 170, 300, 300) + L(360, 170, 360, 300) + L(360, 220, 440, 220);
-      s += R(322, 136, 32, 28, 'sl') + join(range(326, 352, 4), (x) => L(x, 136, x, 164, 'sl'));
-      s += R(284, 148, 14, 16, 'sl') + R(300, 148, 14, 16, 'sl');
+      [85, 130, 175].forEach((x) => { s += L(x, 220, x, 300); });
+      s += L(280, 150, 280, 300) + L(340, 150, 340, 300) + L(360, 170, 360, 300) + L(360, 235, 440, 235);
       s += R(24, 146, 16, 48) + join(range(152, 190, 6), (y) => L(24, y, 40, y, 'sl'));
-      [57, 110, 163].forEach((x) => { s += P(`M${x} 200 v-12 a12 12 0 0 1 12 12`, 'sl'); });
-      [50, 90, 130, 170, 210].forEach((x) => { s += P(`M${x} 220 v10 a10 10 0 0 0 10 -10`, 'sl'); });
-      s += T(120, 214, 'Corridor', 'tx tx-sm') + T(262, 154, 'Lobby', 'tx tx-sm');
       s += T(440, 330, '36,045 SF', 'tx', 'end') + T(40, 330, 'Office renovation, 1st floor', 'tx tx-sm', 'start');
       return s;
     },
